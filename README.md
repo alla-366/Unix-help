@@ -20,6 +20,7 @@ Unix-help/
 ├── networking/         # ابزارهای شبکه، عیب‌یابی اتصال و مدیریت فایروال
 ├── process-management/ # مدیریت و بررسی فرایندها
 ├── system-management/  # مدیریت و بررسی سرویس‌ها و لاگ‌های سیستم
+├── storage-management/ # مدیریت دیسک، پارتیشن و LVM
 ├── ...
 ├── regex/              # مبانی عبارت‌های منظم
 ├── README.md
@@ -41,6 +42,7 @@ Unix-help/
 - **networking**: ابزارهای انتقال داده، بررسی اتصال‌ها و پورت‌ها، مدیریت Interfaceها و Routeها و پیکربندی فایروال‌های UFW و firewalld.
 - **process-management**: ابزارهایی برای مشاهده، پایش و مدیریت فرایندها و Jobهای Shell.
 - **system-management**: ابزارهایی برای بررسی سرویس‌ها، وضعیت سیستم و لاگ‌های systemd.
+- **storage-management**: ابزارهای شناسایی دیسک، اسکن مجدد SCSI و مدیریت فضای ذخیره‌سازی با LVM.
 - **networking**: ابزارهای انتقال داده و بررسی اتصال‌ها، پورت‌ها، Interfaceها، آدرس‌های IP و Routeها.
 - **regex**: مفاهیم و علامت‌های عبارت منظم (Regular Expressions)؛ Regex دستور مستقل لینوکس نیست و ابزارهایی مثل `grep` از آن استفاده می‌کنند.
 
@@ -145,6 +147,10 @@ Unix-help/
 - [lsusb.help](system-management/lsusb.help) — نمایش دستگاه‌های USB متصل به سیستم.
 - [lsmod.help](system-management/lsmod.help) — نمایش ماژول‌های بارگذاری‌شدهٔ Kernel.
 - [lsmem.help](system-management/lsmem.help) — نمایش بلوک‌ها و محدوده‌های حافظهٔ فیزیکی.
+
+### مدیریت فضای ذخیره‌سازی
+- [lvm.help](storage-management/lvm.help) — دستورات اصلی LVM برای مدیریت PV، VG و LV، ساخت Volume و افزایش ظرفیت.
+- [rescan-scsi-bus.help](storage-management/rescan-scsi-bus.help) — اسکن مجدد SCSI برای شناسایی دیسک جدید یا ظرفیت تغییریافته در سرور.
 
 ### مدیریت سیستم و لاگ‌ها
 - [journalctl.help](system-management/journalctl.help) — مشاهده و فیلتر لاگ‌های systemd بر اساس سرویس، زمان، بوت و سطح اهمیت.
