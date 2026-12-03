@@ -36,7 +36,7 @@ Unix-help/
 - [grep.help](file-search/grep.help) — جست‌وجوی عبارت‌ها و الگوها در متن فایل‌ها و خروجی دستورها.
 - [locate.help](file-search/locate.help) — پیدا کردن سریع مسیرها با استفاده از پایگاه دادهٔ جست‌وجو.
 - [ls.help](file-management/ls.help) — نمایش فهرست فایل‌ها و پوشه‌ها با گزینه‌های مختلف.
-- [more.help](file-viewing/more.help) — مشاهدهٔ فایل‌های متنی به‌صورت صفحه‌به‌صفحه.
+- [more.help](file-viewing/more.help) — مشاهدهٔ فایل‌های متنی به‌صورت صفحه‌به‌صفحه.\n- [less.help](file-viewing/less.help) — مشاهدهٔ فایل‌ها و خروجی‌های طولانی با امکان حرکت دوطرفه و جست‌وجو.
 
 ### نشست کاربران
 - [last.help](user-session/last.help) — مشاهدهٔ تاریخچهٔ ورود و خروج کاربران و رویدادهای سیستمی.
