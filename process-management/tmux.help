@@ -1,0 +1,55 @@
+# tmux
+
+## کاربرد
+Terminal Multiplexer برای اجرای چند Shell در یک نشست ترمینال. می‌توان نشست را جدا کرد (Detach) و بعداً دوباره به آن متصل شد؛ برای کار روی سرورهای SSH بسیار مفید است.
+
+## Syntax
+```bash
+tmux [command] [options]
+```
+
+## دستورات اصلی
+- `tmux`: ساخت نشست جدید.
+- `tmux new -s NAME`: ساخت نشست نام‌گذاری‌شده.
+- `tmux ls`: فهرست نشست‌ها.
+- `tmux attach -t NAME`: اتصال به نشست.
+- `tmux detach -s NAME`: جداکردن نشست مشخص از بیرون.
+- `tmux kill-session -t NAME`: بستن نشست.
+- `tmux kill-server`: بستن همهٔ نشست‌ها و سرور tmux.
+
+## کلیدهای پیش‌فرض
+ابتدا کلید Prefix یعنی `Ctrl+b` را بزنید و سپس کلید فرمان را:
+- `c`: ساخت Window جدید.
+- `n` / `p`: Window بعدی / قبلی.
+- `0..9`: رفتن به Window با شماره.
+- `%`: تقسیم عمودی Pane.
+- `"`: تقسیم افقی Pane.
+- `o`: جابه‌جایی بین Paneها.
+- `x`: بستن Pane فعلی پس از تأیید.
+- `d`: Detach از نشست.
+- `[`: ورود به Copy Mode.
+- `?`: نمایش فهرست کلیدها.
+
+## مثال‌های کاربردی
+```bash
+tmux new -s deploy
+tmux ls
+tmux attach -t deploy
+tmux new -s monitoring
+tmux kill-session -t monitoring
+```
+
+برای Detach از داخل نشست:
+```text
+Ctrl+b سپس d
+```
+
+## نکات
+- نشست tmux پس از قطع اتصال SSH نیز روی سرور باقی می‌ماند، تا وقتی سرور یا نشست بسته نشود.
+- tmux جایگزین اجرای سرویس دائمی نیست؛ برای سرویس‌های Production از systemd یا ابزار مدیریت سرویس استفاده کنید.
+- نصب Debian/Ubuntu: `sudo apt install tmux`.
+
+## راهنما
+```bash
+man tmux
+```
