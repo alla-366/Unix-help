@@ -94,6 +94,8 @@ Unix-help/
 - [wget.help](networking/wget.help) — دانلود فایل از URL، ادامهٔ دانلود نیمه‌تمام و کنترل سرعت دریافت.
 - [ss.help](networking/ss.help) — مشاهدهٔ Socketها، اتصال‌های TCP/UDP، پورت‌های Listen و فرایندهای مرتبط.
 - [ip.help](networking/ip.help) — مشاهده و مدیریت Interfaceها، آدرس‌های IP، جدول Route و Neighborها.
+- [traceroute.help](networking/traceroute.help) — مشاهدهٔ مسیر عبور بسته‌ها تا مقصد و عیب‌یابی مسیر شبکه.
+- [dig.help](networking/dig.help) — پرس‌وجوی DNS و بررسی رکوردهایی مانند A، AAAA، MX، TXT و PTR.
 - [firewall-cmd.help](networking/firewall-cmd.help) — مدیریت Zoneها، سرویس‌ها، پورت‌ها و قوانین فایروال firewalld.
 - [nmcli.help](networking/nmcli.help) — مدیریت اتصال‌ها، دستگاه‌ها، Wi-Fi و تنظیمات IP از طریق NetworkManager.
 - [ufw.help](networking/ufw.help) — مدیریت قوانین فایروال UFW، پورت‌ها، سرویس‌ها و سیاست‌های ورودی و خروجی.
@@ -116,6 +118,7 @@ Unix-help/
 - [htop.help](process-management/htop.help) — پایش تعاملی فرایندها و منابع سیستم.
 - [lsof.help](process-management/lsof.help) — نمایش فایل‌ها، Socketها و منابع بازشده توسط فرایندها.
 - [btop.help](process-management/btop.help) — پایش تعاملی CPU، حافظه، دیسک، شبکه و فرایندها.
+- [tmux.help](process-management/tmux.help) — مدیریت نشست‌های ترمینال، Windowها و Paneها و اتصال مجدد به نشست‌ها.
 
 ### مبانی Regex
 - [regex.help](regex/regex.help) — آشنایی با Regex، معنی علامت‌های اصلی، کلاس‌های نویسه‌ای و مثال‌های کاربردی با `grep -E`.
@@ -130,6 +133,14 @@ Unix-help/
 - [uname.help](system-management/uname.help) — نمایش اطلاعات Kernel، نسخه و معماری سیستم.
 - [shutdown.help](system-management/shutdown.help) — خاموش‌کردن یا راه‌اندازی مجدد سیستم به‌صورت فوری یا زمان‌بندی‌شده.
 - [sar.help](system-management/sar.help) — گزارش‌گیری از آمار CPU، حافظه، دیسک، شبکه و عملکرد سیستم در زمان حال و گذشته.
+- [df.help](system-management/df.help) — نمایش فضای کل، مصرف‌شده و آزاد فایل‌سیستم‌ها.
+- [du.help](system-management/du.help) — محاسبهٔ فضای مصرفی فایل‌ها و پوشه‌ها و پیدا کردن مسیرهای حجیم.
+- [lscpu.help](system-management/lscpu.help) — نمایش معماری، هسته‌ها، Threadها و قابلیت‌های CPU.
+- [lsblk.help](system-management/lsblk.help) — نمایش دیسک‌ها، پارتیشن‌ها و اطلاعات فایل‌سیستم‌ها.
+- [lspci.help](system-management/lspci.help) — نمایش دستگاه‌های PCI و اطلاعات Driver آن‌ها.
+- [lsusb.help](system-management/lsusb.help) — نمایش دستگاه‌های USB متصل به سیستم.
+- [lsmod.help](system-management/lsmod.help) — نمایش ماژول‌های بارگذاری‌شدهٔ Kernel.
+- [lsmem.help](system-management/lsmem.help) — نمایش بلوک‌ها و محدوده‌های حافظهٔ فیزیکی.
 
 ### مدیریت سیستم و لاگ‌ها
 - [journalctl.help](system-management/journalctl.help) — مشاهده و فیلتر لاگ‌های systemd بر اساس سرویس، زمان، بوت و سطح اهمیت.
