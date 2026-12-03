@@ -28,7 +28,7 @@ Unix-help/
 - **file-viewing**: ابزارهایی برای مشاهدهٔ محتوای فایل‌ها در ترمینال.
 - **file-search**: دستورهایی برای پیدا کردن فایل‌ها و جست‌وجو در متن.
 - **user-session**: ابزارهایی برای مشاهدهٔ تاریخچهٔ ورود و خروج کاربران.
-- **user-management**: دستورهایی برای ایجاد و مدیریت حساب‌های کاربری و گروه‌ها و بررسی شناسه‌های آن‌ها.
+- **user-management**: دستورهایی برای ایجاد، تغییر و حذف حساب‌های کاربری و گروه‌ها، مدیریت رمز عبور و بررسی اطلاعات هویتی و انقضای حساب‌ها.
 - **process-management**: ابزارهایی برای مشاهده، پایش و مدیریت فرایندها و Jobهای Shell.
 - **system-management**: ابزارهایی برای بررسی سرویس‌ها، وضعیت سیستم و لاگ‌های systemd.
 - **regex**: مفاهیم و علامت‌های عبارت منظم (Regular Expressions)؛ Regex دستور مستقل لینوکس نیست و ابزارهایی مثل `grep` از آن استفاده می‌کنند.
@@ -57,6 +57,17 @@ Unix-help/
 - [adduser.help](user-management/adduser.help) — ایجاد حساب کاربری جدید و تنظیم اطلاعات اولیهٔ آن.
 - [passwd.help](user-management/passwd.help) — تنظیم و مدیریت رمز عبور حساب‌های کاربری.
 - [id.help](user-management/id.help) — نمایش UID، GID و گروه‌های عضویت کاربر.
+- [deluser.help](user-management/deluser.help) — حذف حساب کاربری یا برداشتن کاربر از یک گروه در Debian و Ubuntu.
+- [useradd.help](user-management/useradd.help) — ایجاد حساب کاربری با تنظیمات UID، Home، Shell و گروه‌ها.
+- [userdel.help](user-management/userdel.help) — حذف حساب کاربری و در صورت نیاز فایل‌های Home آن.
+- [usermod.help](user-management/usermod.help) — تغییر مشخصات حساب، Shell، مسیر Home و عضویت گروهی.
+- [groupadd.help](user-management/groupadd.help) — ایجاد گروه جدید و تعیین GID.
+- [groupdel.help](user-management/groupdel.help) — حذف گروه و نکات مربوط به گروه اصلی کاربران.
+- [groupmod.help](user-management/groupmod.help) — تغییر نام یا GID یک گروه موجود.
+- [gpasswd.help](user-management/gpasswd.help) — مدیریت اعضا و مدیران گروه.
+- [groups.help](user-management/groups.help) — نمایش گروه‌های یک یا چند کاربر.
+- [getent.help](user-management/getent.help) — بازیابی اطلاعات کاربران و گروه‌ها از پایگاه‌های NSS.
+- [chage.help](user-management/chage.help) — مشاهده و تنظیم سیاست انقضای رمز عبور و حساب.
 
 ### نشست کاربران
 - [last.help](user-session/last.help) — مشاهدهٔ تاریخچهٔ ورود و خروج کاربران و رویدادهای سیستمی.
