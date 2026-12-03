@@ -1,0 +1,123 @@
+systemctl
+=========
+
+## کاربرد
+
+`systemctl` رابط خط فرمان مدیریت `systemd` است. با آن می‌توان سرویس‌ها و Unitها را اجرا، متوقف، فعال، غیرفعال، بررسی و فهرست کرد. این راهنما روی سیستم‌های لینوکسی مبتنی بر systemd تمرکز دارد.
+
+## Syntax
+
+```bash
+systemctl [OPTIONS] COMMAND [UNIT...]
+```
+
+## دستورات پایه
+
+- `start UNIT`: اجرای Unit در همین لحظه.
+- `stop UNIT`: متوقف‌کردن Unit.
+- `restart UNIT`: توقف و اجرای مجدد Unit.
+- `reload UNIT`: درخواست بارگذاری مجدد تنظیمات سرویس، بدون Restart؛ فقط اگر سرویس پشتیبانی کند.
+- `reload-or-restart UNIT`: ابتدا تلاش برای Reload و در صورت پشتیبانی‌نشدن، Restart.
+- `status UNIT`: نمایش وضعیت و بخشی از لاگ‌های اخیر Unit.
+- `enable UNIT`: فعال‌کردن اجرای خودکار Unit در زمان Boot.
+- `disable UNIT`: غیرفعال‌کردن اجرای خودکار در Boot.
+- `enable --now UNIT`: فعال‌سازی در Boot و اجرای فوری.
+- `disable --now UNIT`: غیرفعال‌سازی در Boot و توقف فوری.
+- `is-active UNIT`: بررسی فعال‌بودن فعلی Unit.
+- `is-enabled UNIT`: بررسی فعال‌بودن برای Boot.
+- `is-failed UNIT`: بررسی وضعیت Failed.
+- `mask UNIT`: جلوگیری از فعال‌سازی Unit، حتی به‌صورت وابستگی؛ با احتیاط استفاده شود.
+- `unmask UNIT`: برداشتن Mask.
+- `daemon-reload`: بارگذاری مجدد تعریف Unitها پس از ایجاد یا تغییر فایل‌های Unit.
+- `list-dependencies UNIT`: نمایش وابستگی‌های یک Unit.
+- `edit UNIT`: ساخت یا ویرایش Override برای Unit.
+- `cat UNIT`: نمایش فایل تعریف Unit و Overrideهای آن.
+
+## دستورات فهرست‌گیری (List)
+
+- `list-units`: فهرست Unitهای بارگذاری‌شده؛ به‌طور پیش‌فرض عمدتاً Unitهای فعال را نشان می‌دهد.
+- `list-units --all`: نمایش همهٔ Unitهای بارگذاری‌شده، حتی غیرفعال‌ها.
+- `list-units --type=service`: فقط Unitهای نوع Service.
+- `list-units --state=failed`: فقط Unitهای دارای وضعیت Failed.
+- `list-unit-files`: فهرست فایل‌های Unit نصب‌شده و وضعیت Enable آن‌ها.
+- `list-unit-files --type=service`: فقط فایل‌های Unit از نوع Service.
+- `list-sockets`: فهرست Socketهای تحت مدیریت systemd.
+- `list-timers`: فهرست Timerها و زمان اجرای بعدی/قبلی آن‌ها.
+- `list-jobs`: نمایش Jobهای در حال اجرا یا در صف systemd.
+- `list-dependencies UNIT`: نمایش درخت وابستگی‌های Unit.
+
+## گزینه‌های مهم
+
+- `-a` یا `--all`: نمایش موارد بیشتر؛ معنای دقیق آن به Command وابسته است.
+- `-t TYPE` یا `--type=TYPE`: فیلتر بر اساس نوع Unit؛ مانند `service`، `timer` یا `mount`.
+- `--state=STATE`: فیلتر بر اساس وضعیت؛ مانند `running`، `failed`، `active` یا `inactive`.
+- `--user`: مدیریت نمونهٔ systemd مربوط به کاربر فعلی، نه مدیر سیستم.
+- `--system`: مدیریت نمونهٔ سیستمی systemd.
+- `--no-pager`: خروجی مستقیم در ترمینال، بدون Pager.
+- `-H HOST`: اجرای فرمان روی میزبان راه‌دور از طریق اتصال پشتیبانی‌شدهٔ systemd.
+- `-M MACHINE`: هدف‌گرفتن یک Container یا Machine ثبت‌شده در محیط‌های پشتیبانی‌شده.
+
+## مثال‌های کاربردی
+
+بررسی وضعیت SSH:
+
+```bash
+systemctl status ssh
+```
+
+در بعضی توزیع‌ها نام سرویس `sshd` است:
+
+```bash
+systemctl status sshd
+```
+
+اجرای مجدد Nginx:
+
+```bash
+sudo systemctl restart nginx
+```
+
+فعال‌کردن Nginx در زمان Boot و اجرای فوری:
+
+```bash
+sudo systemctl enable --now nginx
+```
+
+نمایش سرویس‌های Failed:
+
+```bash
+systemctl --failed
+```
+
+فهرست تمام Serviceهای بارگذاری‌شده:
+
+```bash
+systemctl list-units --type=service --all
+```
+
+فهرست فایل‌های Service و وضعیت Enable آن‌ها:
+
+```bash
+systemctl list-unit-files --type=service
+```
+
+نمایش Timerها:
+
+```bash
+systemctl list-timers --all
+```
+
+پس از تغییر فایل Unit:
+
+```bash
+sudo systemctl daemon-reload
+```
+
+## نکات مهم
+
+- `start` و `enable` دو کار متفاوت‌اند: اولی سرویس را اکنون اجرا می‌کند؛ دومی اجرای خودکار در Boot را تنظیم می‌کند.
+- برای دیدن خطاهای دقیق سرویس، از `journalctl -u UNIT` استفاده کنید؛ مثلاً `journalctl -u nginx -b`.
+- پس از تغییر فایل‌های Unit، اجرای `daemon-reload` لازم است؛ اما تغییر تنظیمات داخلی برنامه ممکن است به `reload` یا `restart` خود سرویس نیاز داشته باشد.
+- نام سرویس‌ها بین توزیع‌ها متفاوت است؛ مثلاً `ssh` و `sshd`.
+- برای اکثر عملیات مدیریتی روی سرویس‌های سیستمی، `sudo` لازم است.
+- `mask` از `disable` قوی‌تر است؛ Unit ماسک‌شده حتی با وابستگی نیز قابل شروع نیست تا زمانی که Unmask شود.
