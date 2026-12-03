@@ -1,0 +1,43 @@
+# دستور `dpkg`
+
+ابزار سطح پایین مدیریت بسته در Debian و Ubuntu است. با فایل‌های `.deb` و پایگاه دادهٔ بسته‌های نصب‌شده کار می‌کند؛ برخلاف `apt` وابستگی‌ها را از مخازن دریافت و حل نمی‌کند.
+
+## Syntax
+```bash
+dpkg [OPTIONS] ACTION [PACKAGE...]
+```
+
+## سوییچ‌ها و عملیات مهم
+| سوییچ | کاربرد |
+|---|---|
+| `-i FILE.deb`، `--install` | نصب فایل بستهٔ محلی |
+| `-r PACKAGE`، `--remove` | حذف بسته با نگه‌داشتن تنظیمات |
+| `-P PACKAGE`، `--purge` | حذف بسته و تنظیمات مدیریت‌شده |
+| `-l`، `--list` | نمایش بسته‌ها و وضعیت آن‌ها |
+| `-s PACKAGE`، `--status` | نمایش وضعیت بسته |
+| `-L PACKAGE`، `--listfiles` | نمایش فایل‌های متعلق به بسته |
+| `-S PATH`، `--search` | پیدا کردن بستهٔ مالک یک مسیر |
+| `-c FILE.deb`، `--contents` | نمایش محتوای آرشیو بسته |
+| `--configure PACKAGE` | پیکربندی بستهٔ بازشده |
+| `--configure -a` | پیکربندی همهٔ بسته‌های بازشده |
+| `--audit` | بررسی بسته‌های ناقص |
+| `--add-architecture ARCH` | افزودن معماری دیگر |
+
+## مثال‌ها
+```bash
+sudo dpkg -i ./package.deb
+sudo apt --fix-broken install
+sudo dpkg -r package-name
+sudo dpkg -P package-name
+dpkg -s nginx
+dpkg -l
+dpkg -L nginx
+dpkg -S /usr/bin/ssh
+dpkg --audit
+```
+
+## نکات مهم
+- `dpkg -i` فایل محلی را نصب می‌کند؛ اگر وابستگی‌ها موجود نباشند، عملیات ممکن است کامل نشود.
+- برای رفع وابستگی‌های نصب ناموفق، معمولاً `sudo apt --fix-broken install` را اجرا کنید.
+- `dpkg -r` تنظیمات مدیریت‌شده را نگه می‌دارد؛ `dpkg -P` آن‌ها را نیز حذف می‌کند.
+- برای نصب روزمره از مخازن، معمولاً `apt install PACKAGE` انتخاب مناسب‌تری است.
