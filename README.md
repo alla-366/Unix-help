@@ -110,6 +110,7 @@ Unix-help/
 - [top.help](process-management/top.help) — پایش زندهٔ فرایندها، CPU، حافظه و بار سیستم.
 - [htop.help](process-management/htop.help) — پایش تعاملی فرایندها و منابع سیستم.
 - [lsof.help](process-management/lsof.help) — نمایش فایل‌ها، Socketها و منابع بازشده توسط فرایندها.
+- [btop.help](process-management/btop.help) — پایش تعاملی CPU، حافظه، دیسک، شبکه و فرایندها.
 
 ### مبانی Regex
 - [regex.help](regex/regex.help) — آشنایی با Regex، معنی علامت‌های اصلی، کلاس‌های نویسه‌ای و مثال‌های کاربردی با `grep -E`.
