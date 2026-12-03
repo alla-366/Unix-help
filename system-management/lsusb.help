@@ -1,0 +1,36 @@
+# lsusb
+
+## کاربرد
+نمایش دستگاه‌های متصل به USB، شناسهٔ Vendor/Product و اطلاعات Bus.
+
+## Syntax
+```bash
+lsusb [options]
+```
+
+## گزینه‌های مهم
+- `-v`: نمایش جزئیات بیشتر.
+- `-t`: نمایش توپولوژی USB به‌شکل درختی.
+- `-s BUS:DEV`: نمایش دستگاه مشخص بر اساس شمارهٔ Bus و Device.
+- `-d VENDOR:PRODUCT`: فیلتر بر اساس شناسه‌ها.
+- `-D DEVICE`: نمایش اطلاعات فایل Device مشخص.
+- `-nn`: نمایش نام و شناسه‌های عددی (در نسخه‌های پشتیبانی‌شده).
+
+## مثال‌ها
+```bash
+lsusb
+lsusb -t
+lsusb -v
+lsusb -d 046d:c534
+lsusb -s 001:004
+```
+
+## نکات
+- شناسه‌های Vendor و Product برای شناسایی مدل دستگاه مفیدند.
+- شمارهٔ Bus و Device ممکن است پس از جدا و وصل‌کردن دستگاه تغییر کند.
+- نصب در Debian/Ubuntu: `sudo apt install usbutils`.
+
+## راهنما
+```bash
+man lsusb
+```
