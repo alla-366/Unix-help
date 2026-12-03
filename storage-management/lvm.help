@@ -1,0 +1,231 @@
+# LVM (Logical Volume Manager)
+
+## کاربرد
+
+LVM لایه‌ای برای مدیریت انعطاف‌پذیر فضای ذخیره‌سازی در لینوکس است. با LVM می‌توان چند دیسک یا پارتیشن را در یک Volume Group ترکیب کرد و از فضای آن Logical Volume ساخت؛ سپس فایل‌سیستم را روی LV ایجاد و Mount کرد.
+
+## معماری LVM
+
+```text
+Disk / Partition
+      |
+      v
+Physical Volume (PV)
+      |
+      v
+Volume Group (VG)
+      |
+      v
+Logical Volume (LV)
+      |
+      v
+Filesystem (ext4 / XFS)
+      |
+      v
+Mount Point
+```
+
+- **PV**: دیسک یا پارتیشنی که برای استفاده در LVM آماده شده است.
+- **VG**: مخزن فضای ذخیره‌سازی که از یک یا چند PV ساخته می‌شود.
+- **LV**: فضای منطقی که از VG تخصیص می‌گیرد و مانند یک Block Device استفاده می‌شود.
+
+## دستورات مهم
+
+### بررسی و Scan
+
+| دستور | کاربرد |
+|---|---|
+| `pvs` | نمایش خلاصهٔ Physical Volumeها |
+| `pvdisplay` | نمایش جزئیات PVها |
+| `pvscan` | جست‌وجو و شناسایی PVها |
+| `vgs` | نمایش خلاصهٔ Volume Groupها |
+| `vgdisplay` | نمایش جزئیات VGها |
+| `vgscan` | جست‌وجوی Volume Groupها |
+| `lvs` | نمایش خلاصهٔ Logical Volumeها |
+| `lvdisplay` | نمایش جزئیات LVها |
+| `lvscan` | جست‌وجوی Logical Volumeها |
+| `blkid` | نمایش نوع فایل‌سیستم و UUID دستگاه‌ها |
+| `lsblk` | نمایش ساختار دیسک‌ها و پارتیشن‌ها |
+
+### ساخت و مدیریت
+
+| دستور | کاربرد |
+|---|---|
+| `pvcreate DEVICE` | آماده‌سازی Device به‌عنوان PV |
+| `vgcreate VG PV...` | ساخت VG از یک یا چند PV |
+| `lvcreate` | ساخت LV از فضای آزاد VG |
+| `vgextend VG PV` | افزودن PV جدید به VG |
+| `vgreduce VG PV` | خارج‌کردن PV از VG، در صورت خالی‌بودن آن |
+| `pvremove DEVICE` | حذف Metadata مربوط به LVM از PV |
+| `lvremove LV` | حذف LV |
+| `vgremove VG` | حذف VG |
+| `pvresize DEVICE` | به‌روزرسانی اندازهٔ PV پس از تغییر اندازهٔ پارتیشن یا دیسک |
+| `pvmove SOURCE [DEST]` | انتقال Extentهای یک PV به PV دیگر |
+| `vgchange` | فعال یا غیرفعال‌کردن VGها |
+| `lvchange` | تغییر وضعیت یا ویژگی‌های LV |
+
+### تغییر اندازه
+
+| دستور | کاربرد |
+|---|---|
+| `lvextend` | افزایش اندازهٔ LV |
+| `lvreduce` | کاهش اندازهٔ LV |
+| `lvresize` | تنظیم اندازهٔ LV به مقدار مشخص |
+| `resize2fs` | تغییر اندازهٔ فایل‌سیستم ext2/3/4 |
+| `xfs_growfs` | افزایش اندازهٔ فایل‌سیستم XFS |
+
+## سناریوی عملی: ساخت LVM روی دیسک جدید
+
+فرض کنیم دیسک جدید `/dev/sdb` به سرور اضافه شده و قرار است تمام آن به LVM اختصاص یابد.
+
+ابتدا نام دیسک را بررسی کنید:
+
+```bash
+lsblk
+sudo fdisk -l /dev/sdb
+```
+
+### 1. ساخت Physical Volume
+
+```bash
+sudo pvcreate /dev/sdb
+sudo pvs
+sudo pvdisplay /dev/sdb
+```
+
+### 2. ساخت Volume Group
+
+```bash
+sudo vgcreate vg_data /dev/sdb
+sudo vgs
+sudo vgdisplay vg_data
+```
+
+### 3. ساخت Logical Volume
+
+ساخت LV با اندازهٔ 50 گیگابایت:
+
+```bash
+sudo lvcreate -L 50G -n lv_data vg_data
+sudo lvs
+sudo lvdisplay /dev/vg_data/lv_data
+```
+
+استفاده از تمام فضای آزاد VG:
+
+```bash
+sudo lvcreate -l 100%FREE -n lv_data vg_data
+```
+
+### 4. ساخت فایل‌سیستم
+
+```bash
+sudo mkfs.ext4 /dev/vg_data/lv_data
+```
+
+یا برای XFS:
+
+```bash
+sudo mkfs.xfs /dev/vg_data/lv_data
+```
+
+> اجرای `mkfs` روی Device دارای اطلاعات می‌تواند داده‌ها را از بین ببرد. قبل از اجرا مسیر LV را دقیق بررسی کنید.
+
+### 5. Mount کردن
+
+```bash
+sudo mkdir -p /data
+sudo mount /dev/vg_data/lv_data /data
+df -hT /data
+```
+
+برای Mount دائمی، UUID فایل‌سیستم را بگیرید:
+
+```bash
+sudo blkid /dev/vg_data/lv_data
+```
+
+سپس ورودی مناسب را در `/etc/fstab` ثبت کنید؛ برای نمونه:
+
+```fstab
+UUID=<filesystem-uuid>  /data  ext4  defaults  0  2
+```
+
+قبل از Restart، صحت فایل را بررسی کنید:
+
+```bash
+sudo mount -a
+findmnt /data
+```
+
+## سناریو: اضافه‌کردن دیسک جدید به VG موجود
+
+فرض کنیم `/dev/sdc` دیسک جدید است و می‌خواهیم فضای آن را به VG با نام `vg_data` اضافه کنیم.
+
+```bash
+sudo pvcreate /dev/sdc
+sudo vgextend vg_data /dev/sdc
+sudo pvs
+sudo vgs
+```
+
+اکنون می‌توان از فضای آزاد VG برای افزایش LV استفاده کرد.
+
+## افزایش حجم Logical Volume
+
+افزایش LV به‌اندازهٔ 20 گیگابایت:
+
+```bash
+sudo lvextend -L +20G /dev/vg_data/lv_data
+```
+
+افزایش LV و فایل‌سیستم به‌صورت هم‌زمان:
+
+```bash
+sudo lvextend -r -L +20G /dev/vg_data/lv_data
+```
+
+استفاده از تمام فضای آزاد VG:
+
+```bash
+sudo lvextend -r -l +100%FREE /dev/vg_data/lv_data
+```
+
+گزینهٔ `-r` از ابزار مناسب برای Resize فایل‌سیستم استفاده می‌کند. پشتیبانی و رفتار آن به نوع فایل‌سیستم و ابزارهای نصب‌شده بستگی دارد.
+
+## کاهش حجم LV
+
+کاهش حجم ریسک بالایی دارد و باید بر اساس نوع فایل‌سیستم انجام شود.
+
+- فایل‌سیستم XFS به‌صورت عادی قابل کوچک‌کردن نیست.
+- برای ext4 باید ابتدا فایل‌سیستم را Unmount و با `e2fsck` بررسی کرد، سپس فایل‌سیستم را کوچک کرد و در نهایت LV را کاهش داد.
+- هرگز LV را قبل از کوچک‌کردن فایل‌سیستم کاهش ندهید؛ این کار می‌تواند باعث از بین رفتن داده‌ها شود.
+- قبل از عملیات Resize از داده‌ها Backup معتبر بگیرید.
+
+## حذف LVM
+
+ترتیب کلی حذف، پس از اطمینان از عدم استفاده از داده‌ها:
+
+```bash
+sudo umount /data
+sudo lvremove /dev/vg_data/lv_data
+sudo vgremove vg_data
+sudo pvremove /dev/sdb
+```
+
+اگر ورودی در `/etc/fstab` ثبت شده، آن را نیز اصلاح کنید. Deviceها و نام‌ها را با محیط واقعی جایگزین کنید.
+
+## نکات مهم
+
+- نام‌گذاری `/dev/sdb` و `/dev/sdc` فقط مثال است؛ قبل از هر عملیات، با `lsblk -f` و `blkid` دیسک را شناسایی کنید.
+- `pvcreate`، `mkfs`، `lvremove`، `vgremove` و `pvremove` عملیات تغییردهنده و بالقوه مخرب هستند.
+- برای مشاهدهٔ نگاشت Device Mapper از `dmsetup ls` و `dmsetup info` استفاده می‌شود.
+- در LVM، ظرفیت LV و ظرفیت فایل‌سیستم دو مفهوم جدا هستند؛ افزایش LV همیشه به معنی بزرگ‌شدن فایل‌سیستم نیست.
+- برای بررسی راهنمای هر فرمان از `man pvcreate`، `man vgcreate`، `man lvcreate` و موارد مشابه استفاده کنید.
+
+## راهنما
+
+```bash
+man lvm
+lvm help
+```
