@@ -38,7 +38,14 @@ Unix-help/
 - [grep.help](file-search/grep.help) — جست‌وجوی عبارت‌ها و الگوها در متن فایل‌ها و خروجی دستورها.
 - [locate.help](file-search/locate.help) — پیدا کردن سریع مسیرها با استفاده از پایگاه دادهٔ جست‌وجو.
 - [ls.help](file-management/ls.help) — نمایش فهرست فایل‌ها و پوشه‌ها با گزینه‌های مختلف.
-- [more.help](file-viewing/more.help) — مشاهدهٔ فایل‌های متنی به‌صورت صفحه‌به‌صفحه.\n- [less.help](file-viewing/less.help) — مشاهدهٔ فایل‌ها و خروجی‌های طولانی با امکان حرکت دوطرفه و جست‌وجو.
+- [cd.help](file-management/cd.help) — تغییر پوشهٔ جاری در Shell.
+- [mkdir.help](file-management/mkdir.help) — ساخت پوشه‌های جدید و مسیرهای چندسطحی.
+- [rm.help](file-management/rm.help) — حذف فایل‌ها و پوشه‌ها با گزینه‌های کنترلی.
+- [cat.help](file-viewing/cat.help) — نمایش و ترکیب محتوای فایل‌ها.
+- [head.help](file-viewing/head.help) — نمایش ابتدای فایل یا ورودی.
+- [tail.help](file-viewing/tail.help) — نمایش انتهای فایل و دنبال‌کردن زندهٔ لاگ‌ها.
+- [more.help](file-viewing/more.help) — مشاهدهٔ فایل‌های متنی به‌صورت صفحه‌به‌صفحه.
+- [less.help](file-viewing/less.help) — مشاهدهٔ فایل‌ها و خروجی‌های طولانی با امکان حرکت دوطرفه و جست‌وجو.
 
 ### مجوزها و مالکیت فایل‌ها
 - [chmod.help](file-permissions/chmod.help) — تغییر مجوزهای خواندن، نوشتن و اجرا.
