@@ -17,7 +17,7 @@ Unix-help/
 ├── user-session/       # تاریخچه و نشست کاربران
 ├── user-management/    # ایجاد و مدیریت حساب‌های کاربری
 ├── package-management/ # مدیریت بسته‌ها و مخازن نرم‌افزاری
-├── networking/         # ابزارهای انتقال داده و عیب‌یابی شبکه
+├── networking/         # ابزارهای شبکه، عیب‌یابی اتصال و مدیریت فایروال
 ├── process-management/ # مدیریت و بررسی فرایندها
 ├── system-management/  # مدیریت و بررسی سرویس‌ها و لاگ‌های سیستم
 ├── ...
@@ -38,7 +38,7 @@ Unix-help/
 - **user-session**: ابزارهایی برای مشاهدهٔ تاریخچهٔ ورود و خروج کاربران.
 - **user-management**: دستورهایی برای ایجاد، تغییر و حذف حساب‌های کاربری و گروه‌ها، مدیریت رمز عبور و بررسی اطلاعات هویتی و انقضای حساب‌ها.
 - **package-management**: ابزارهای نصب، حذف، جست‌وجو و به‌روزرسانی بسته‌ها و مدیریت مخازن در توزیع‌های مختلف لینوکس.
-- **networking**: ابزارهای انتقال داده با HTTP و بررسی اتصال‌ها، پورت‌ها، Interfaceها، آدرس‌های IP و Routeها.
+- **networking**: ابزارهای انتقال داده، بررسی اتصال‌ها و پورت‌ها، مدیریت Interfaceها و Routeها و پیکربندی فایروال firewalld.
 - **process-management**: ابزارهایی برای مشاهده، پایش و مدیریت فرایندها و Jobهای Shell.
 - **system-management**: ابزارهایی برای بررسی سرویس‌ها، وضعیت سیستم و لاگ‌های systemd.
 - **networking**: ابزارهای انتقال داده و بررسی اتصال‌ها، پورت‌ها، Interfaceها، آدرس‌های IP و Routeها.
@@ -91,6 +91,7 @@ Unix-help/
 - [wget.help](networking/wget.help) — دانلود فایل از URL، ادامهٔ دانلود نیمه‌تمام و کنترل سرعت دریافت.
 - [ss.help](networking/ss.help) — مشاهدهٔ Socketها، اتصال‌های TCP/UDP، پورت‌های Listen و فرایندهای مرتبط.
 - [ip.help](networking/ip.help) — مشاهده و مدیریت Interfaceها، آدرس‌های IP، جدول Route و Neighborها.
+- [firewall-cmd.help](networking/firewall-cmd.help) — مدیریت Zoneها، سرویس‌ها، پورت‌ها و قوانین فایروال firewalld.
 
 ### نشست کاربران
 - [last.help](user-session/last.help) — مشاهدهٔ تاریخچهٔ ورود و خروج کاربران و رویدادهای سیستمی.
