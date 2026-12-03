@@ -124,6 +124,7 @@ Unix-help/
 - [mount.help](system-management/mount.help) — اتصال و جداسازی فایل‌سیستم‌ها و مشاهدهٔ Mountها.
 - [uname.help](system-management/uname.help) — نمایش اطلاعات Kernel، نسخه و معماری سیستم.
 - [shutdown.help](system-management/shutdown.help) — خاموش‌کردن یا راه‌اندازی مجدد سیستم به‌صورت فوری یا زمان‌بندی‌شده.
+- [sar.help](system-management/sar.help) — گزارش‌گیری از آمار CPU، حافظه، دیسک، شبکه و عملکرد سیستم در زمان حال و گذشته.
 
 ### مدیریت سیستم و لاگ‌ها
 - [journalctl.help](system-management/journalctl.help) — مشاهده و فیلتر لاگ‌های systemd بر اساس سرویس، زمان، بوت و سطح اهمیت.
