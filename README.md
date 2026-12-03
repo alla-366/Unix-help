@@ -38,7 +38,7 @@ Unix-help/
 - **user-session**: ابزارهایی برای مشاهدهٔ تاریخچهٔ ورود و خروج کاربران.
 - **user-management**: دستورهایی برای ایجاد، تغییر و حذف حساب‌های کاربری و گروه‌ها، مدیریت رمز عبور و بررسی اطلاعات هویتی و انقضای حساب‌ها.
 - **package-management**: ابزارهای نصب، حذف، جست‌وجو و به‌روزرسانی بسته‌ها و مدیریت مخازن در توزیع‌های مختلف لینوکس.
-- **networking**: ابزارهای انتقال داده، بررسی اتصال‌ها و پورت‌ها، مدیریت Interfaceها و Routeها و پیکربندی فایروال firewalld.
+- **networking**: ابزارهای انتقال داده، بررسی اتصال‌ها و پورت‌ها، مدیریت Interfaceها و Routeها و پیکربندی فایروال‌های UFW و firewalld.
 - **process-management**: ابزارهایی برای مشاهده، پایش و مدیریت فرایندها و Jobهای Shell.
 - **system-management**: ابزارهایی برای بررسی سرویس‌ها، وضعیت سیستم و لاگ‌های systemd.
 - **networking**: ابزارهای انتقال داده و بررسی اتصال‌ها، پورت‌ها، Interfaceها، آدرس‌های IP و Routeها.
@@ -95,6 +95,7 @@ Unix-help/
 - [ip.help](networking/ip.help) — مشاهده و مدیریت Interfaceها، آدرس‌های IP، جدول Route و Neighborها.
 - [firewall-cmd.help](networking/firewall-cmd.help) — مدیریت Zoneها، سرویس‌ها، پورت‌ها و قوانین فایروال firewalld.
 - [nmcli.help](networking/nmcli.help) — مدیریت اتصال‌ها، دستگاه‌ها، Wi-Fi و تنظیمات IP از طریق NetworkManager.
+- [ufw.help](networking/ufw.help) — مدیریت قوانین فایروال UFW، پورت‌ها، سرویس‌ها و سیاست‌های ورودی و خروجی.
 
 ### نشست کاربران
 - [last.help](user-session/last.help) — مشاهدهٔ تاریخچهٔ ورود و خروج کاربران و رویدادهای سیستمی.
