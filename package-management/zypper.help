@@ -1,0 +1,61 @@
+# دستور `zypper`
+
+مدیر بستهٔ خط فرمان در openSUSE و SUSE Linux Enterprise است. بسته‌های RPM را از مخازن مدیریت می‌کند.
+
+## Syntax
+```bash
+zypper [GLOBAL-OPTIONS] COMMAND [COMMAND-OPTIONS] [ARGUMENTS]
+```
+
+## فرمان‌های اصلی
+| فرمان | کاربرد |
+|---|---|
+| `refresh`، `ref` | تازه‌سازی فرادادهٔ مخازن |
+| `install`، `in` | نصب بسته |
+| `remove`، `rm` | حذف بسته |
+| `update`، `up` | به‌روزرسانی بسته‌های نصب‌شده |
+| `patch` | نصب Patchها |
+| `patch-check` | بررسی Patchهای قابل نصب |
+| `search`، `se` | جست‌وجوی بسته |
+| `info`، `if` | نمایش اطلاعات بسته |
+| `repos`، `lr` | نمایش مخازن |
+| `addrepo`، `ar` | افزودن مخزن |
+| `removerepo`، `rr` | حذف مخزن |
+| `clean` | پاک‌سازی کش |
+| `verify` | بررسی وابستگی‌های بسته‌ها |
+| `dist-upgrade`، `dup` | همگام‌سازی بسته‌ها با نسخهٔ توزیع |
+
+## سوییچ‌های مهم
+| سوییچ | کاربرد |
+|---|---|
+| `-n`، `--non-interactive` | اجرای غیرتعاملی با انتخاب‌های پیش‌فرض فرمان |
+| `-y`، `--no-confirm` | تأیید خودکار تغییرات، در فرمان‌های پشتیبانی‌شده |
+| `-v`، `--verbose` | نمایش اطلاعات بیشتر |
+| `-q`، `--quiet` | کاهش خروجی |
+| `--dry-run` | شبیه‌سازی عملیات |
+| `--no-recommends` | نصب نکردن بسته‌های پیشنهادی |
+| `--from REPO` | انتخاب مخزن مشخص برای نصب |
+| `--repo REPO` | محدود کردن عملیات به مخزن مشخص، در فرمان‌های پشتیبانی‌شده |
+
+## مثال‌ها
+```bash
+sudo zypper refresh
+sudo zypper install nginx
+sudo zypper install --no-recommends nginx
+sudo zypper remove nginx
+sudo zypper update
+zypper search nginx
+zypper info nginx
+zypper repos
+sudo zypper --dry-run install nginx
+sudo zypper patch-check
+sudo zypper patch
+sudo zypper dup
+```
+
+## نکات مهم
+- `refresh` فرادادهٔ مخازن را تازه می‌کند؛ `update` بسته‌های نصب‌شده را ارتقا می‌دهد.
+- `patch` برای Patchهای توزیع است و با `update` یکسان نیست.
+- `dup` برای همگام‌سازی سیستم با نسخهٔ مخازن توزیع، به‌ویژه در ارتقای توزیع، استفاده می‌شود و ممکن است بسته‌هایی را جایگزین یا حذف کند.
+- `-n` به معنی اجرای غیرتعاملی است و لزوماً معادل تأیید بی‌قیدوشرط همهٔ تغییرات نیست.
+- پیش از عملیات مهم، از `--dry-run` استفاده کنید و تغییرات پیشنهادی را بررسی کنید.
