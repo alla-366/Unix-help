@@ -14,6 +14,7 @@ Unix-help/
 ├── file-search/        # جست‌وجو و پیدا کردن فایل‌ها
 ├── user-session/       # تاریخچه و نشست کاربران
 ├── user-management/    # ایجاد و مدیریت حساب‌های کاربری
+├── package-management/ # مدیریت بسته‌ها و مخازن نرم‌افزاری
 ├── process-management/ # مدیریت و بررسی فرایندها
 ├── system-management/  # مدیریت و بررسی سرویس‌ها و لاگ‌های سیستم
 ├── regex/              # مبانی عبارت‌های منظم
@@ -29,6 +30,7 @@ Unix-help/
 - **file-search**: دستورهایی برای پیدا کردن فایل‌ها و جست‌وجو در متن.
 - **user-session**: ابزارهایی برای مشاهدهٔ تاریخچهٔ ورود و خروج کاربران.
 - **user-management**: دستورهایی برای ایجاد، تغییر و حذف حساب‌های کاربری و گروه‌ها، مدیریت رمز عبور و بررسی اطلاعات هویتی و انقضای حساب‌ها.
+- **package-management**: ابزارهای نصب، حذف، جست‌وجو و به‌روزرسانی بسته‌ها و مدیریت مخازن در توزیع‌های مختلف لینوکس.
 - **process-management**: ابزارهایی برای مشاهده، پایش و مدیریت فرایندها و Jobهای Shell.
 - **system-management**: ابزارهایی برای بررسی سرویس‌ها، وضعیت سیستم و لاگ‌های systemd.
 - **regex**: مفاهیم و علامت‌های عبارت منظم (Regular Expressions)؛ Regex دستور مستقل لینوکس نیست و ابزارهایی مثل `grep` از آن استفاده می‌کنند.
@@ -68,6 +70,12 @@ Unix-help/
 - [groups.help](user-management/groups.help) — نمایش گروه‌های یک یا چند کاربر.
 - [getent.help](user-management/getent.help) — بازیابی اطلاعات کاربران و گروه‌ها از پایگاه‌های NSS.
 - [chage.help](user-management/chage.help) — مشاهده و تنظیم سیاست انقضای رمز عبور و حساب.
+
+### مدیریت بسته‌ها
+- [apt.help](package-management/apt.help) — مدیریت بسته‌ها و مخازن در Debian و Ubuntu؛ شامل نصب، حذف، ارتقا و جست‌وجو.
+- [dpkg.help](package-management/dpkg.help) — مدیریت سطح پایین بسته‌های DEB و بررسی فایل‌ها و وضعیت بسته‌ها.
+- [yum.help](package-management/yum.help) — مدیریت بسته‌های RPM در سیستم‌های خانوادهٔ Red Hat و بررسی مخازن.
+- [zypper.help](package-management/zypper.help) — مدیریت بسته‌ها، Patchها و مخازن در openSUSE و SUSE.
 
 ### نشست کاربران
 - [last.help](user-session/last.help) — مشاهدهٔ تاریخچهٔ ورود و خروج کاربران و رویدادهای سیستمی.
