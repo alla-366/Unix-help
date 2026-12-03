@@ -1,0 +1,60 @@
+# دستور `yum`
+
+مدیر بستهٔ مبتنی بر RPM در خانوادهٔ Red Hat است. در RHEL/CentOS 7 ابزار اصلی بود؛ در نسخه‌های جدیدتر `dnf` جایگزین اصلی شده و در برخی سیستم‌ها فرمان `yum` به DNF اشاره می‌کند.
+
+## Syntax
+```bash
+yum [OPTIONS] COMMAND [PACKAGE...]
+```
+
+## فرمان‌های اصلی
+| فرمان | کاربرد |
+|---|---|
+| `install` | نصب بسته |
+| `remove` | حذف بسته |
+| `update` | به‌روزرسانی بسته‌ها |
+| `upgrade` | ارتقای بسته‌ها؛ رفتار دقیق وابسته به نسخه است |
+| `check-update` | بررسی به‌روزرسانی‌های موجود |
+| `search` | جست‌وجوی بسته |
+| `info` | نمایش اطلاعات بسته |
+| `list installed` | نمایش بسته‌های نصب‌شده |
+| `list available` | نمایش بسته‌های قابل نصب |
+| `repolist` | نمایش مخازن فعال |
+| `provides` | پیدا کردن بستهٔ ارائه‌دهندهٔ فایل یا قابلیت |
+| `clean all` | پاک‌سازی کش |
+| `makecache` | تازه‌سازی کش فراداده |
+| `history` | مشاهدهٔ تاریخچهٔ تراکنش‌ها |
+
+## سوییچ‌های مهم
+| سوییچ | کاربرد |
+|---|---|
+| `-y`، `--assumeyes` | پاسخ مثبت خودکار |
+| `-q`، `--quiet` | کاهش خروجی |
+| `-v`، `--verbose` | اطلاعات بیشتر |
+| `--enablerepo=ID` | فعال کردن مخزن برای همین اجرا |
+| `--disablerepo=ID` | غیرفعال کردن مخزن برای همین اجرا |
+| `--exclude=PACKAGE` | کنار گذاشتن بسته از عملیات |
+| `--showduplicates` | نمایش نسخه‌های موجود، در نسخه‌های پشتیبانی‌شده |
+| `--downloadonly` | فقط دانلود؛ ممکن است به افزونه نیاز داشته باشد |
+
+## مثال‌ها
+```bash
+sudo yum install nginx
+sudo yum remove nginx
+sudo yum update
+yum check-update
+yum search nginx
+yum info nginx
+yum repolist
+yum provides /usr/sbin/sshd
+sudo yum clean all
+sudo yum makecache
+yum history
+sudo yum --disablerepo='*' --enablerepo=baseos install nginx
+```
+
+## نکات مهم
+- YUM بسته‌های RPM را از مخازن مدیریت می‌کند.
+- در نسخه‌های جدید RHEL و توزیع‌های وابسته، `dnf` ابزار استانداردتر است و بسیاری از دستورهای آن با YUM سازگارند.
+- گزینهٔ `--downloadonly` در بعضی نسخه‌ها به افزونه نیاز دارد.
+- پیش از تأیید حذف یا ارتقای بسته‌ها، فهرست تغییرات و وابستگی‌ها را بررسی کنید.
