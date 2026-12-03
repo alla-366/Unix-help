@@ -37,6 +37,7 @@ Unix-help/
 - [last.help](user-session/last.help) — مشاهدهٔ تاریخچهٔ ورود و خروج کاربران و رویدادهای سیستمی.
 - [ls.help](file-management/ls.help) — نمایش فهرست فایل‌ها و پوشه‌ها با گزینه‌های مختلف.
 - [more.help](file-viewing/more.help) — مشاهدهٔ فایل‌های متنی به‌صورت صفحه‌به‌صفحه.
+- [kill.help](process-management/kill.help) — ارسال سیگنال به فرایندها و درخواست توقف یا خاتمهٔ آن‌ها.
 - [ps.help](process-management/ps.help) — مشاهدهٔ فرایندهای سیستم، وضعیت و اطلاعات مصرف منابع آن‌ها.
 - [regex.help](regex/regex.help) — آشنایی با Regex، معنی علامت‌های اصلی، کلاس‌های نویسه‌ای و مثال‌های کاربردی با `grep -E`.
 
