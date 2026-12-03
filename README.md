@@ -11,6 +11,7 @@ Unix-help/
 ├── file-management/    # مدیریت فایل‌ها و پوشه‌ها
 ├── archive-management/ # مدیریت آرشیو و فشرده‌سازی فایل‌ها
 ├── file-viewing/       # مشاهدهٔ محتوای فایل‌ها
+├── text-processing/    # پردازش، مرتب‌سازی و ترکیب متن
 ├── file-permissions/   # مدیریت مجوزها و مالکیت فایل‌ها
 ├── file-search/        # جست‌وجو و پیدا کردن فایل‌ها
 ├── user-session/       # تاریخچه و نشست کاربران
@@ -32,6 +33,7 @@ Unix-help/
 - **systemctl**: مدیریت سرویس‌ها، انواع Unit، Timerها و فهرست‌گیری از اجزای systemd.
 - **file-permissions**: دستورهایی برای تغییر مجوزها، مالک و گروه فایل‌ها.
 - **file-viewing**: ابزارهایی برای مشاهدهٔ محتوای فایل‌ها در ترمینال.
+- **text-processing**: ابزارهایی برای شمارش، مرتب‌سازی، حذف تکرار و ترکیب داده‌های متنی.
 - **file-search**: دستورهایی برای پیدا کردن فایل‌ها و جست‌وجو در متن.
 - **user-session**: ابزارهایی برای مشاهدهٔ تاریخچهٔ ورود و خروج کاربران.
 - **user-management**: دستورهایی برای ایجاد، تغییر و حذف حساب‌های کاربری و گروه‌ها، مدیریت رمز عبور و بررسی اطلاعات هویتی و انقضای حساب‌ها.
@@ -92,6 +94,13 @@ Unix-help/
 
 ### نشست کاربران
 - [last.help](user-session/last.help) — مشاهدهٔ تاریخچهٔ ورود و خروج کاربران و رویدادهای سیستمی.
+- [w.help](user-session/w.help) — نمایش کاربران واردشده، نشست‌ها، مدت بیکاری و فعالیت فعلی آن‌ها.
+
+### پردازش متن
+- [wc.help](text-processing/wc.help) — شمارش خط‌ها، کلمه‌ها، بایت‌ها و نویسه‌ها.
+- [join.help](text-processing/join.help) — ترکیب خط‌های دو فایل بر اساس فیلد مشترک.
+- [sort.help](text-processing/sort.help) — مرتب‌سازی خط‌ها بر اساس متن، عدد یا فیلد مشخص.
+- [uniq.help](text-processing/uniq.help) — شناسایی، شمارش و حذف تکرارهای مجاور؛ معمولاً همراه sort.
 
 ### مدیریت فرایندها
 - [ps.help](process-management/ps.help) — مشاهدهٔ فرایندهای سیستم، وضعیت و اطلاعات مصرف منابع آن‌ها.
@@ -99,6 +108,7 @@ Unix-help/
 - [jobs.help](process-management/jobs.help) — نمایش Jobهای نشست فعلی Shell و بررسی وضعیت آن‌ها.
 - [top.help](process-management/top.help) — پایش زندهٔ فرایندها، CPU، حافظه و بار سیستم.
 - [htop.help](process-management/htop.help) — پایش تعاملی فرایندها و منابع سیستم.
+- [lsof.help](process-management/lsof.help) — نمایش فایل‌ها، Socketها و منابع بازشده توسط فرایندها.
 
 ### مبانی Regex
 - [regex.help](regex/regex.help) — آشنایی با Regex، معنی علامت‌های اصلی، کلاس‌های نویسه‌ای و مثال‌های کاربردی با `grep -E`.
