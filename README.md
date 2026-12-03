@@ -55,6 +55,7 @@ Unix-help/
 - [ls.help](file-management/ls.help) — نمایش فهرست فایل‌ها و پوشه‌ها با گزینه‌های مختلف.
 - [cd.help](file-management/cd.help) — تغییر پوشهٔ جاری در Shell.
 - [mkdir.help](file-management/mkdir.help) — ساخت پوشه‌های جدید و مسیرهای چندسطحی.
+- [truncate.help](file-management/truncate.help) — تغییر اندازهٔ فایل، خالی‌کردن آن یا افزایش و کاهش اندازهٔ منطقی.
 - [rm.help](file-management/rm.help) — حذف فایل‌ها و پوشه‌ها با گزینه‌های کنترلی.
 - [cat.help](file-viewing/cat.help) — نمایش و ترکیب محتوای فایل‌ها.
 - [head.help](file-viewing/head.help) — نمایش ابتدای فایل یا ورودی.
