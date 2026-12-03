@@ -99,6 +99,8 @@ Unix-help/
 - [firewall-cmd.help](networking/firewall-cmd.help) — مدیریت Zoneها، سرویس‌ها، پورت‌ها و قوانین فایروال firewalld.
 - [nmcli.help](networking/nmcli.help) — مدیریت اتصال‌ها، دستگاه‌ها، Wi-Fi و تنظیمات IP از طریق NetworkManager.
 - [ufw.help](networking/ufw.help) — مدیریت قوانین فایروال UFW، پورت‌ها، سرویس‌ها و سیاست‌های ورودی و خروجی.
+- [rsync.help](networking/rsync.help) — همگام‌سازی و انتقال افزایشی فایل‌ها و پوشه‌ها به‌صورت محلی یا از طریق SSH.
+- [scp.help](networking/scp.help) — کپی امن فایل‌ها و پوشه‌ها بین سیستم‌ها از طریق SSH.
 
 ### نشست کاربران
 - [last.help](user-session/last.help) — مشاهدهٔ تاریخچهٔ ورود و خروج کاربران و رویدادهای سیستمی.
@@ -109,6 +111,8 @@ Unix-help/
 - [join.help](text-processing/join.help) — ترکیب خط‌های دو فایل بر اساس فیلد مشترک.
 - [sort.help](text-processing/sort.help) — مرتب‌سازی خط‌ها بر اساس متن، عدد یا فیلد مشخص.
 - [uniq.help](text-processing/uniq.help) — شناسایی، شمارش و حذف تکرارهای مجاور؛ معمولاً همراه sort.
+- [awk.help](text-processing/awk.help) — پردازش متن بر اساس رکورد و فیلد، فیلترکردن داده‌ها و تولید گزارش.
+- [sed.help](text-processing/sed.help) — ویرایش جریان متن، جایگزینی عبارت‌ها، حذف و چاپ خطوط.
 
 ### مدیریت فرایندها
 - [ps.help](process-management/ps.help) — مشاهدهٔ فرایندهای سیستم، وضعیت و اطلاعات مصرف منابع آن‌ها.
