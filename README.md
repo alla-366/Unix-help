@@ -157,6 +157,7 @@ Unix-help/
 
 ### مدیریت سیستم و لاگ‌ها
 - [journalctl.help](system-management/journalctl.help) — مشاهده و فیلتر لاگ‌های systemd بر اساس سرویس، زمان، بوت و سطح اهمیت.
+- [logrotate.help](system-management/logrotate.help) — چرخش، فشرده‌سازی و نگهداری دوره‌ای فایل‌های لاگ برای کنترل فضای دیسک.
 
 ### مدیریت فایل و آرشیو
 - [tar.help](file-management/tar.help) — ساخت، مشاهده و استخراج آرشیوهای tar و فایل‌های فشرده.
