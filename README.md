@@ -94,6 +94,7 @@ Unix-help/
 - [ss.help](networking/ss.help) — مشاهدهٔ Socketها، اتصال‌های TCP/UDP، پورت‌های Listen و فرایندهای مرتبط.
 - [ip.help](networking/ip.help) — مشاهده و مدیریت Interfaceها، آدرس‌های IP، جدول Route و Neighborها.
 - [firewall-cmd.help](networking/firewall-cmd.help) — مدیریت Zoneها، سرویس‌ها، پورت‌ها و قوانین فایروال firewalld.
+- [nmcli.help](networking/nmcli.help) — مدیریت اتصال‌ها، دستگاه‌ها، Wi-Fi و تنظیمات IP از طریق NetworkManager.
 
 ### نشست کاربران
 - [last.help](user-session/last.help) — مشاهدهٔ تاریخچهٔ ورود و خروج کاربران و رویدادهای سیستمی.
@@ -142,6 +143,7 @@ Unix-help/
 - [wget.help](networking/wget.help) — دانلود فایل از URL و ادامهٔ دانلود نیمه‌تمام.
 - [ss.help](networking/ss.help) — بررسی Socketها، اتصال‌ها و پورت‌های در حال Listen.
 - [ip.help](networking/ip.help) — مشاهده و مدیریت Interfaceها، آدرس‌های IP و Routeها.
+- [nmcli.help](networking/nmcli.help) — مدیریت اتصال‌ها، دستگاه‌ها، Wi-Fi و تنظیمات IP از طریق NetworkManager.
 
 ## قالب فایل‌های راهنما
 
