@@ -18,6 +18,7 @@ Unix-help/
 ├── networking/         # ابزارهای انتقال داده و عیب‌یابی شبکه
 ├── process-management/ # مدیریت و بررسی فرایندها
 ├── system-management/  # مدیریت و بررسی سرویس‌ها و لاگ‌های سیستم
+├── ...
 ├── regex/              # مبانی عبارت‌های منظم
 ├── README.md
 └── ...
@@ -35,6 +36,7 @@ Unix-help/
 - **networking**: ابزارهای انتقال داده با HTTP و بررسی اتصال‌ها، پورت‌ها، Interfaceها، آدرس‌های IP و Routeها.
 - **process-management**: ابزارهایی برای مشاهده، پایش و مدیریت فرایندها و Jobهای Shell.
 - **system-management**: ابزارهایی برای بررسی سرویس‌ها، وضعیت سیستم و لاگ‌های systemd.
+- **networking**: ابزارهای انتقال داده و بررسی اتصال‌ها، پورت‌ها، Interfaceها، آدرس‌های IP و Routeها.
 - **regex**: مفاهیم و علامت‌های عبارت منظم (Regular Expressions)؛ Regex دستور مستقل لینوکس نیست و ابزارهایی مثل `grep` از آن استفاده می‌کنند.
 
 ## راهنماهای موجود
@@ -98,8 +100,22 @@ Unix-help/
 ### مبانی Regex
 - [regex.help](regex/regex.help) — آشنایی با Regex، معنی علامت‌های اصلی، کلاس‌های نویسه‌ای و مثال‌های کاربردی با `grep -E`.
 
+### مدیریت سیستم و اطلاعات سیستم
+- [mount.help](system-management/mount.help) — اتصال و جداسازی فایل‌سیستم‌ها و مشاهدهٔ Mountها.
+- [uname.help](system-management/uname.help) — نمایش اطلاعات Kernel، نسخه و معماری سیستم.
+- [shutdown.help](system-management/shutdown.help) — خاموش‌کردن یا راه‌اندازی مجدد سیستم به‌صورت فوری یا زمان‌بندی‌شده.
+
 ### مدیریت سیستم و لاگ‌ها
 - [journalctl.help](system-management/journalctl.help) — مشاهده و فیلتر لاگ‌های systemd بر اساس سرویس، زمان، بوت و سطح اهمیت.
+
+### مدیریت فایل و آرشیو
+- [tar.help](file-management/tar.help) — ساخت، مشاهده و استخراج آرشیوهای tar و فایل‌های فشرده.
+
+### ابزارهای شبکه
+- [curl.help](networking/curl.help) — ارسال درخواست‌های HTTP و انتقال داده.
+- [wget.help](networking/wget.help) — دانلود فایل از URL و ادامهٔ دانلود نیمه‌تمام.
+- [ss.help](networking/ss.help) — بررسی Socketها، اتصال‌ها و پورت‌های در حال Listen.
+- [ip.help](networking/ip.help) — مشاهده و مدیریت Interfaceها، آدرس‌های IP و Routeها.
 
 ## قالب فایل‌های راهنما
 
