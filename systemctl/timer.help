@@ -1,0 +1,121 @@
+Systemd Timer
+=============
+
+## کاربرد
+
+Timer Unit در systemd برای زمان‌بندی اجرای یک Unit دیگر استفاده می‌شود. در بسیاری از سناریوها جایگزین مناسبی برای Cron است و با `systemctl` و `journalctl` مدیریت می‌شود.
+
+## فایل‌های موردنیاز
+
+معمولاً دو فایل ساخته می‌شود:
+
+- `backup.service`: کاری که باید اجرا شود.
+- `backup.timer`: زمان اجرای Service را مشخص می‌کند.
+
+## نمونهٔ Service
+
+فایل `/etc/systemd/system/backup.service`:
+
+```ini
+[Unit]
+Description=Example backup task
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/backup.sh
+```
+
+## نمونهٔ Timer
+
+فایل `/etc/systemd/system/backup.timer`:
+
+```ini
+[Unit]
+Description=Run backup daily
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+Unit=backup.service
+
+[Install]
+WantedBy=timers.target
+```
+
+## گزینه‌های مهم Timer
+
+- `OnCalendar=`: زمان‌بندی بر اساس تقویم و ساعت؛ مانند `daily` یا `Mon..Fri 08:00`.
+- `OnBootSec=`: زمان اجرا نسبت به Boot سیستم.
+- `OnStartupSec=`: زمان اجرا نسبت به شروع Manager.
+- `OnUnitActiveSec=`: زمان اجرا نسبت به آخرین فعال‌شدن Unit هدف.
+- `OnUnitInactiveSec=`: زمان اجرا نسبت به آخرین غیرفعال‌شدن Unit هدف.
+- `Persistent=true`: اگر زمان اجرای تقویمی هنگام خاموش‌بودن سیستم از دست برود، پس از روشن‌شدن تلاش می‌کند آن را جبران کند.
+- `AccuracySec=`: بازهٔ دقت زمانی مجاز برای اجرای Timer.
+- `RandomizedDelaySec=`: افزودن تأخیر تصادفی؛ برای پخش بار بین چند سیستم مفید است.
+- `Unit=`: تعیین Unit هدف؛ اگر مشخص نشود، معمولاً Service هم‌نام Timer انتخاب می‌شود.
+
+## فعال‌سازی و مدیریت
+
+پس از ساخت فایل‌ها:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now backup.timer
+```
+
+مشاهدهٔ Timerها:
+
+```bash
+systemctl list-timers
+systemctl list-timers --all
+```
+
+بررسی وضعیت:
+
+```bash
+systemctl status backup.timer
+systemctl status backup.service
+```
+
+اجرای فوری Service مستقل از زمان‌بندی:
+
+```bash
+sudo systemctl start backup.service
+```
+
+توقف و غیرفعال‌کردن Timer:
+
+```bash
+sudo systemctl disable --now backup.timer
+```
+
+مشاهدهٔ لاگ Service:
+
+```bash
+journalctl -u backup.service
+```
+
+## قالب‌های رایج OnCalendar
+
+- `minutely`: هر دقیقه.
+- `hourly`: هر ساعت.
+- `daily`: هر روز در نیمه‌شب.
+- `weekly`: هر هفته.
+- `monthly`: هر ماه.
+- `*-*-* 03:00:00`: هر روز ساعت 03:00.
+- `Mon..Fri 08:30`: روزهای کاری ساعت 08:30.
+- `*-*-01 00:00:00`: روز اول هر ماه در نیمه‌شب.
+
+اعتبارسنجی عبارت تقویمی:
+
+```bash
+systemd-analyze calendar "Mon..Fri 08:30"
+```
+
+## نکات مهم
+
+- Timer به‌طور معمول یک Service را فعال می‌کند؛ Timer محل نوشتن دستور اجرایی نیست.
+- برای کارهای کوتاه و یک‌باره، `Type=oneshot` در Service رایج است.
+- `Persistent=true` برای زمان‌بندی‌های مبتنی بر `OnCalendar=` کاربرد دارد و به‌معنای اجرای چندباره برای تمام دفعات ازدست‌رفته نیست.
+- Timerها پس از تغییر فایل Unit نیازمند `daemon-reload` هستند.
+- اجرای `systemctl start backup.service` برای تست دستی مناسب است؛ برای مشاهدهٔ اجرای زمان‌بندی‌شده از `list-timers` و لاگ‌ها کمک بگیرید.
