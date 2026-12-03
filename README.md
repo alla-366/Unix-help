@@ -27,6 +27,7 @@ Unix-help/
 ## راهنماهای موجود
 
 - [find.help](file-search/find.help) — جست‌وجوی فایل‌ها و پوشه‌ها با معیارهای مختلف.
+- [grep.help](file-search/grep.help) — جست‌وجوی عبارت‌ها و الگوها در متن فایل‌ها و خروجی دستورها.
 - [locate.help](file-search/locate.help) — پیدا کردن سریع مسیرها با استفاده از پایگاه دادهٔ جست‌وجو.
 - [last.help](user-session/last.help) — مشاهدهٔ تاریخچهٔ ورود و خروج کاربران و رویدادهای سیستمی.
 - [ls.help](file-management/ls.help) — نمایش فهرست فایل‌ها و پوشه‌ها با گزینه‌های مختلف.
