@@ -1,0 +1,136 @@
+# firewall-cmd
+
+## کاربرد
+
+`firewall-cmd` ابزار خط فرمان برای مدیریت فایروال **firewalld** در توزیع‌هایی مانند RHEL، Rocky Linux، AlmaLinux، Fedora و openSUSE است. این ابزار Zoneها، سرویس‌ها، پورت‌ها و Ruleهای فایروال را مدیریت می‌کند.
+
+> نکته: نصب و فعال بودن `firewalld` الزامی است. در همهٔ توزیع‌ها فایروال پیش‌فرض firewalld نیست؛ قبل از تغییر تنظیمات، مدیر فایروال فعال سیستم را بررسی کنید.
+
+## Syntax
+
+```bash
+firewall-cmd [OPTIONS] [ZONE] [COMMAND]
+```
+
+گزینهٔ `--zone=ZONE` مشخص می‌کند دستور روی کدام Zone اعمال شود. اگر Zone مشخص نشود، معمولاً Zone پیش‌فرض استفاده می‌شود.
+
+## وضعیت سرویس و فایروال
+
+| دستور | کاربرد |
+|---|---|
+| `firewall-cmd --state` | بررسی فعال بودن firewalld |
+| `firewall-cmd --version` | نمایش نسخه |
+| `systemctl status firewalld` | مشاهدهٔ وضعیت سرویس |
+| `sudo systemctl start firewalld` | اجرای سرویس |
+| `sudo systemctl enable --now firewalld` | فعال‌سازی هنگام Boot و اجرای فوری |
+| `sudo systemctl disable --now firewalld` | غیرفعال‌کردن سرویس و اجرای خودکار آن در Boot |
+
+## مشاهده و مدیریت Zoneها
+
+Zone مجموعه‌ای از سیاست‌ها و قوانین فایروال است. نمونه‌هایی از Zoneهای رایج: `public`، `home`، `work`، `internal`، `external` و `trusted`.
+
+| دستور | کاربرد |
+|---|---|
+| `firewall-cmd --get-zones` | نمایش Zoneهای موجود |
+| `firewall-cmd --get-default-zone` | نمایش Zone پیش‌فرض |
+| `firewall-cmd --set-default-zone=public` | تعیین Zone پیش‌فرض |
+| `firewall-cmd --get-active-zones` | نمایش Zoneهای فعال و Interfaceهای مرتبط |
+| `firewall-cmd --zone=public --list-all` | نمایش تمام تنظیمات Zone مشخص |
+| `firewall-cmd --list-all` | نمایش تنظیمات Zone پیش‌فرض |
+
+## مدیریت Serviceها
+
+firewalld برای سرویس‌های شناخته‌شده، تعریف‌هایی مانند `ssh`، `http` و `https` دارد که پورت‌ها و پروتکل‌های موردنیاز را مشخص می‌کنند.
+
+| دستور | کاربرد |
+|---|---|
+| `firewall-cmd --get-services` | نمایش سرویس‌های شناخته‌شده |
+| `firewall-cmd --zone=public --list-services` | نمایش سرویس‌های مجاز در Zone |
+| `sudo firewall-cmd --zone=public --add-service=http` | اجازهٔ HTTP در تنظیمات Runtime |
+| `sudo firewall-cmd --zone=public --remove-service=http` | حذف اجازهٔ HTTP از Runtime |
+| `sudo firewall-cmd --zone=public --query-service=http` | بررسی وجود قانون سرویس |
+
+## مدیریت Portها
+
+فرمت پورت به شکل `PORT/PROTOCOL` است؛ پروتکل معمولاً `tcp` یا `udp` است.
+
+| دستور | کاربرد |
+|---|---|
+| `sudo firewall-cmd --zone=public --add-port=8080/tcp` | اجازهٔ پورت TCP شمارهٔ 8080 در Runtime |
+| `sudo firewall-cmd --zone=public --remove-port=8080/tcp` | حذف قانون پورت از Runtime |
+| `firewall-cmd --zone=public --list-ports` | نمایش پورت‌های مجاز |
+| `firewall-cmd --zone=public --query-port=8080/tcp` | بررسی مجاز بودن پورت |
+
+## Runtime در برابر Permanent
+
+به‌صورت پیش‌فرض، تغییرات با `--add-service` و `--add-port` در پیکربندی Runtime اعمال می‌شوند و با Reload یا Restart از بین می‌روند. برای ذخیرهٔ پایدار از `--permanent` استفاده کنید.
+
+```bash
+# افزودن HTTP به پیکربندی دائمی
+sudo firewall-cmd --permanent --zone=public --add-service=http
+
+# بارگذاری تنظیمات دائمی در Runtime
+sudo firewall-cmd --reload
+
+# بررسی نتیجه
+sudo firewall-cmd --zone=public --list-services
+```
+
+گزینه‌های مهم:
+
+- `--permanent`: تغییر پیکربندی دائمی؛ معمولاً برای اعمال آن در Runtime باید `--reload` اجرا شود.
+- `--reload`: بارگذاری پیکربندی دائمی و جایگزینی تنظیمات Runtime؛ اتصال‌های برقرارشده معمولاً حفظ می‌شوند.
+- `--runtime-to-permanent`: ذخیرهٔ وضعیت فعلی Runtime در پیکربندی دائمی.
+- `--complete-reload`: Reload کامل‌تر؛ ممکن است اتصال‌های فعال را قطع کند.
+
+## Rich Rules
+
+برای قانون‌های پیچیده‌تر، از `--add-rich-rule` استفاده می‌شود. مثال زیر دسترسی SSH از یک آدرس مشخص را در Zone عمومی مجاز می‌کند:
+
+```bash
+sudo firewall-cmd --permanent --zone=public \
+  --add-rich-rule='rule family="ipv4" source address="192.0.2.10" service name="ssh" accept'
+
+sudo firewall-cmd --reload
+```
+
+مشاهدهٔ Rich Ruleها:
+
+```bash
+sudo firewall-cmd --zone=public --list-rich-rules
+```
+
+## مثال‌های کاربردی
+
+### اجازهٔ دسترسی به وب‌سرور
+
+```bash
+sudo firewall-cmd --permanent --zone=public --add-service=http
+sudo firewall-cmd --permanent --zone=public --add-service=https
+sudo firewall-cmd --reload
+sudo firewall-cmd --zone=public --list-services
+```
+
+### باز کردن پورت TCP برای یک برنامه
+
+```bash
+sudo firewall-cmd --permanent --zone=public --add-port=9090/tcp
+sudo firewall-cmd --reload
+sudo firewall-cmd --zone=public --query-port=9090/tcp
+```
+
+### حذف دسترسی یک سرویس
+
+```bash
+sudo firewall-cmd --permanent --zone=public --remove-service=http
+sudo firewall-cmd --reload
+```
+
+## نکات مهم
+
+1. نام دستور `firewall-cmd` است، نه `firewallcmd`.
+2. تغییرات دائمی بدون `--reload` لزوماً فوراً در Runtime فعال نمی‌شوند.
+3. قبل از تغییر Zone یا حذف Ruleها، خروجی `--get-active-zones` و `--list-all` را بررسی کنید.
+4. هنگام کار از راه دور، پیش از تغییر قوانین SSH مطمئن شوید دسترسی مدیریتی خود را قطع نمی‌کنید.
+5. باز کردن پورت در فایروال به‌تنهایی کافی نیست؛ برنامه باید روی آن پورت در حال Listen باشد و مسیر شبکه نیز اجازهٔ عبور بدهد.
+6. گزینه‌ها و سرویس‌های موجود ممکن است بسته به نسخهٔ firewalld و توزیع لینوکس تفاوت داشته باشند.
