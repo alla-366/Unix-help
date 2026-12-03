@@ -125,6 +125,7 @@ Unix-help/
 - [lsof.help](process-management/lsof.help) — نمایش فایل‌ها، Socketها و منابع بازشده توسط فرایندها.
 - [btop.help](process-management/btop.help) — پایش تعاملی CPU، حافظه، دیسک، شبکه و فرایندها.
 - [tmux.help](process-management/tmux.help) — مدیریت نشست‌های ترمینال، Windowها و Paneها و اتصال مجدد به نشست‌ها.
+- [screen.help](process-management/screen.help) — ساخت نشست ترمینال ماندگار، جداشدن از نشست و اتصال مجدد از طریق SSH.
 
 ### مبانی Regex
 - [regex.help](regex/regex.help) — آشنایی با Regex، معنی علامت‌های اصلی، کلاس‌های نویسه‌ای و مثال‌های کاربردی با `grep -E`.
@@ -147,6 +148,7 @@ Unix-help/
 - [lsusb.help](system-management/lsusb.help) — نمایش دستگاه‌های USB متصل به سیستم.
 - [lsmod.help](system-management/lsmod.help) — نمایش ماژول‌های بارگذاری‌شدهٔ Kernel.
 - [lsmem.help](system-management/lsmem.help) — نمایش بلوک‌ها و محدوده‌های حافظهٔ فیزیکی.
+- [ncdu.help](system-management/ncdu.help) — بررسی تعاملی فضای مصرفی دیسک و پیدا کردن فایل‌ها و پوشه‌های حجیم.
 
 ### مدیریت فضای ذخیره‌سازی
 - [lvm.help](storage-management/lvm.help) — دستورات اصلی LVM برای مدیریت PV، VG و LV، ساخت Volume و افزایش ظرفیت.
