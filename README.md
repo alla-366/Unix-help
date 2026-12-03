@@ -127,6 +127,7 @@ Unix-help/
 - [btop.help](process-management/btop.help) — پایش تعاملی CPU، حافظه، دیسک، شبکه و فرایندها.
 - [tmux.help](process-management/tmux.help) — مدیریت نشست‌های ترمینال، Windowها و Paneها و اتصال مجدد به نشست‌ها.
 - [screen.help](process-management/screen.help) — ساخت نشست ترمینال ماندگار، جداشدن از نشست و اتصال مجدد از طریق SSH.
+- [unshare.help](process-management/unshare.help) — اجرای فرایندها در Namespaceهای جداگانهٔ Linux مانند PID، Network، Mount و UTS.
 
 ### مبانی Regex
 - [regex.help](regex/regex.help) — آشنایی با Regex، معنی علامت‌های اصلی، کلاس‌های نویسه‌ای و مثال‌های کاربردی با `grep -E`.
