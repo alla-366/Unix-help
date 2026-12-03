@@ -1,0 +1,116 @@
+# rescan-scsi-bus.sh و SCSI Rescan
+
+## کاربرد
+
+وقتی یک دیسک مجازی یا LUN جدید به سرور متصل می‌شود، گاهی لازم است Kernel دوباره Busهای SCSI را اسکن کند تا Device جدید را شناسایی کند. این کار معمولاً با عنوان **SCSI Rescan** شناخته می‌شود.
+
+روش رایج در Linux، نوشتن دستور Scan در فایل‌های Sysfs است. اسکریپت `rescan-scsi-bus.sh` نیز در بسیاری از توزیع‌ها برای اسکن گسترده‌تر استفاده می‌شود.
+
+## 1. بررسی دیسک‌های فعلی
+
+```bash
+lsblk
+sudo lsscsi
+```
+
+اگر `lsscsi` نصب نیست، می‌توانید از `lsblk` و مسیرهای Sysfs استفاده کنید.
+
+## 2. اسکن همهٔ SCSI Hostها از طریق Sysfs
+
+ابتدا Hostهای موجود را ببینید:
+
+```bash
+ls -d /sys/class/scsi_host/host*
+```
+
+سپس همهٔ Hostها را Rescan کنید:
+
+```bash
+for host in /sys/class/scsi_host/host*; do
+    echo "- - -" | sudo tee "$host/scan" > /dev/null
+done
+```
+
+سه مقدار `- - -` به Kernel می‌گوید همهٔ Channelها، Targetها و LUNهای قابل کشف آن Host را اسکن کند.
+
+## 3. اسکن با اسکریپت rescan-scsi-bus.sh
+
+در سیستم‌هایی که این اسکریپت نصب است:
+
+```bash
+sudo rescan-scsi-bus.sh
+```
+
+برای دیدن گزینه‌های موجود:
+
+```bash
+rescan-scsi-bus.sh --help
+```
+
+این اسکریپت معمولاً از بستهٔ `sg3-utils` یا بسته‌بندی متناظر توزیع ارائه می‌شود. در Debian/Ubuntu می‌توان نصب را با این دستور انجام داد:
+
+```bash
+sudo apt install sg3-utils
+```
+
+## 4. Rescan یک SCSI Device مشخص
+
+اگر Device مشخصی مانند `/dev/sdb` تغییر ظرفیت داده است، می‌توان همان Device را Rescan کرد:
+
+```bash
+echo 1 | sudo tee /sys/class/block/sdb/device/rescan
+```
+
+نام Device را با دیسک واقعی جایگزین کنید.
+
+## 5. بررسی نتیجه
+
+```bash
+lsblk
+sudo fdisk -l
+sudo dmesg | tail -n 50
+```
+
+اگر قرار است از دیسک جدید در LVM استفاده کنید، پس از شناسایی دیسک:
+
+```bash
+sudo pvcreate /dev/sdb
+```
+
+این دستور فقط وقتی اجرا شود که مطمئن هستید دیسک جدید و خالی است و باید به‌عنوان PV مقداردهی شود.
+
+## 6. بعد از بزرگ‌کردن دیسک مجازی
+
+اگر دیسک موجود در Hypervisor یا Storage بزرگ‌تر شده است، ابتدا SCSI Rescan را انجام دهید و سپس ظرفیت را بررسی کنید:
+
+```bash
+lsblk
+sudo fdisk -l /dev/sdb
+```
+
+اگر دیسک شامل پارتیشن LVM است، پس از بزرگ‌کردن پارتیشن با ابزار مناسب، مراحل معمول ممکن است شامل این موارد باشد:
+
+```bash
+sudo partprobe /dev/sdb
+sudo pvresize /dev/sdb1
+sudo pvs
+sudo vgs
+```
+
+در این مثال فرض شده PV روی پارتیشن `/dev/sdb1` قرار دارد؛ اگر PV روی کل دیسک است، Device را مطابق ساختار واقعی انتخاب کنید.
+
+## نکات مهم
+
+- این روش برای دیسک‌های SCSI و بسیاری از دیسک‌های مجازی ارائه‌شده به‌صورت SCSI کاربرد دارد؛ برای NVMe، روش‌های شناسایی و Rescan متفاوت‌اند.
+- اجرای Rescan به‌خودی‌خود فایل‌سیستم یا LVM را بزرگ نمی‌کند؛ فقط Kernel را از وضعیت Device آگاه می‌کند.
+- برای دیسک جدید، ابتدا با `lsblk` مطمئن شوید Device تازه ظاهر شده است. سپس پارتیشن‌بندی یا PV را ایجاد کنید.
+- برای افزایش ظرفیت یک دیسک دارای داده، از اجرای `pvcreate` روی آن خودداری کنید؛ این کار می‌تواند Metadata موجود LVM را بازنویسی کند.
+- در محیط‌های SAN/Multipath، روی همهٔ Pathها به‌صورت دستی عملیات تغییردهنده انجام ندهید؛ وضعیت Multipath و دستورالعمل Storage Vendor را بررسی کنید.
+- اگر Kernel دیسک را شناسایی نمی‌کند، اتصال، تنظیمات Hypervisor/SAN و لاگ‌های Kernel را نیز بررسی کنید.
+
+## راهنما
+
+```bash
+man rescan-scsi-bus.sh
+man lsscsi
+```
