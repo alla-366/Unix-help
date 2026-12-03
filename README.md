@@ -63,6 +63,8 @@ Unix-help/
 ### مجوزها و مالکیت فایل‌ها
 - [chmod.help](file-permissions/chmod.help) — تغییر مجوزهای خواندن، نوشتن و اجرا.
 - [chown.help](file-permissions/chown.help) — تغییر مالک و گروه مالک فایل‌ها و پوشه‌ها.
+- [getfacl.help](file-permissions/getfacl.help) — مشاهدهٔ ACL و مجوزهای مؤثر فایل‌ها و پوشه‌ها.
+- [setfacl.help](file-permissions/setfacl.help) — افزودن، تغییر، حذف و تنظیم ACL و Default ACL.
 
 ### مدیریت کاربران
 - [adduser.help](user-management/adduser.help) — ایجاد حساب کاربری جدید و تنظیم اطلاعات اولیهٔ آن.
