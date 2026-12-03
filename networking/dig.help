@@ -1,0 +1,54 @@
+# dig
+
+## کاربرد
+ابزار خط فرمان برای پرس‌وجوی DNS و مشاهدهٔ رکوردها و پاسخ سرورهای نام. برای عیب‌یابی DNS در شبکه و محیط‌های DevOps بسیار کاربردی است.
+
+## Syntax
+```bash
+dig [@server] [name] [type] [options]
+```
+
+## گزینه‌های مهم
+- `@SERVER`: مشخص‌کردن DNS Server مورد پرس‌وجو.
+- `A`, `AAAA`, `MX`, `NS`, `TXT`, `CNAME`, `SOA`: نوع رکورد.
+- `+short`: نمایش خلاصهٔ پاسخ.
+- `+noall +answer`: نمایش فقط بخش Answer.
+- `+trace`: دنبال‌کردن زنجیرهٔ پاسخ از Root DNS.
+- `+tcp`: استفاده از TCP به‌جای UDP.
+- `-x IP`: جست‌وجوی معکوس (PTR).
+- `+time=N`: زمان انتظار هر تلاش.
+- `+tries=N`: تعداد تلاش‌ها.
+
+## مثال‌ها
+```bash
+dig example.com
+dig example.com A
+dig example.com AAAA
+dig example.com MX
+dig example.com TXT
+dig @1.1.1.1 example.com
+dig example.com +short
+dig example.com +noall +answer
+dig example.com +trace
+dig -x 8.8.8.8
+dig @8.8.8.8 example.com A +tcp
+```
+
+## خواندن خروجی
+- `status`: وضعیت پاسخ مانند `NOERROR`، `NXDOMAIN` یا `SERVFAIL`.
+- `QUESTION SECTION`: پرس‌وجوی ارسال‌شده.
+- `ANSWER SECTION`: رکوردهای برگشتی.
+- `AUTHORITY SECTION`: اطلاعات بخش معتبر DNS.
+- `ADDITIONAL SECTION`: اطلاعات تکمیلی.
+- `Query time`: زمان پاسخ و `SERVER`: سرور پاسخ‌دهنده.
+
+## نکات
+- نصب در Debian/Ubuntu: `sudo apt install dnsutils`.
+- در برخی توزیع‌ها بستهٔ ابزارها `bind-utils` نام دارد.
+- `NXDOMAIN` یعنی نام موردنظر در DNS وجود ندارد؛ `SERVFAIL` معمولاً نشان‌دهندهٔ شکست در پردازش پرس‌وجو است.
+- پاسخ Cacheشده ممکن است با پاسخ DNS authoritative متفاوت باشد.
+
+## راهنما
+```bash
+man dig
+```
