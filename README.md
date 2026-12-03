@@ -9,6 +9,7 @@
 ```text
 Unix-help/
 ├── file-management/    # مدیریت فایل‌ها و پوشه‌ها
+├── archive-management/ # مدیریت آرشیو و فشرده‌سازی فایل‌ها
 ├── file-viewing/       # مشاهدهٔ محتوای فایل‌ها
 ├── file-permissions/   # مدیریت مجوزها و مالکیت فایل‌ها
 ├── file-search/        # جست‌وجو و پیدا کردن فایل‌ها
@@ -27,6 +28,8 @@ Unix-help/
 ### تفاوت پوشه‌ها
 
 - **file-management**: دستورهایی برای مدیریت فایل‌ها و پوشه‌ها.
+- **archive-management**: ابزارها و فرمت‌های آرشیو و فشرده‌سازی مانند ZIP، tar.gz و tar.xz.
+- **systemctl**: مدیریت سرویس‌ها، انواع Unit، Timerها و فهرست‌گیری از اجزای systemd.
 - **file-permissions**: دستورهایی برای تغییر مجوزها، مالک و گروه فایل‌ها.
 - **file-viewing**: ابزارهایی برای مشاهدهٔ محتوای فایل‌ها در ترمینال.
 - **file-search**: دستورهایی برای پیدا کردن فایل‌ها و جست‌وجو در متن.
@@ -100,6 +103,11 @@ Unix-help/
 ### مبانی Regex
 - [regex.help](regex/regex.help) — آشنایی با Regex، معنی علامت‌های اصلی، کلاس‌های نویسه‌ای و مثال‌های کاربردی با `grep -E`.
 
+### مدیریت systemd با systemctl
+- [systemctl.help](systemctl/systemctl.help) — دستورات پایهٔ مدیریت Unitها و فهرست‌گیری سرویس‌ها، Timerها، Socketها و فایل‌های Unit.
+- [unit-types.help](systemctl/unit-types.help) — معرفی انواع Unit در systemd مانند Service، Socket، Target، Timer و Mount.
+- [timer.help](systemctl/timer.help) — ساخت و مدیریت Systemd Timer برای زمان‌بندی اجرای سرویس‌ها.
+
 ### مدیریت سیستم و اطلاعات سیستم
 - [mount.help](system-management/mount.help) — اتصال و جداسازی فایل‌سیستم‌ها و مشاهدهٔ Mountها.
 - [uname.help](system-management/uname.help) — نمایش اطلاعات Kernel، نسخه و معماری سیستم.
@@ -110,6 +118,9 @@ Unix-help/
 
 ### مدیریت فایل و آرشیو
 - [tar.help](file-management/tar.help) — ساخت، مشاهده و استخراج آرشیوهای tar و فایل‌های فشرده.
+- [zip.help](archive-management/zip.help) — ساخت آرشیو ZIP و فشرده‌سازی فایل‌ها و پوشه‌ها.
+- [unzip.help](archive-management/unzip.help) — فهرست‌گیری، بررسی سلامت و استخراج فایل‌های ZIP.
+- [compression-formats.help](archive-management/compression-formats.help) — مقایسهٔ فرمت‌های رایج آرشیو و فشرده‌سازی مانند ZIP، TAR، GZIP و XZ.
 
 ### ابزارهای شبکه
 - [curl.help](networking/curl.help) — ارسال درخواست‌های HTTP و انتقال داده.
