@@ -84,6 +84,7 @@ Unix-help/
 
 ### مدیریت بسته‌ها
 - [apt.help](package-management/apt.help) — مدیریت بسته‌ها و مخازن در Debian و Ubuntu؛ شامل نصب، حذف، ارتقا و جست‌وجو.
+- [apt-get.help](package-management/apt-get.help) — مدیریت بسته‌ها در Debian و Ubuntu با ابزار خط فرمان apt-get؛ مناسب اسکریپت‌ها و اتوماسیون.
 - [dpkg.help](package-management/dpkg.help) — مدیریت سطح پایین بسته‌های DEB و بررسی فایل‌ها و وضعیت بسته‌ها.
 - [yum.help](package-management/yum.help) — مدیریت بسته‌های RPM در سیستم‌های خانوادهٔ Red Hat و بررسی مخازن.
 - [zypper.help](package-management/zypper.help) — مدیریت بسته‌ها، Patchها و مخازن در openSUSE و SUSE.
