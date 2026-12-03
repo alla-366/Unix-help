@@ -55,6 +55,7 @@ Unix-help/
 
 ### مدیریت کاربران
 - [adduser.help](user-management/adduser.help) — ایجاد حساب کاربری جدید و تنظیم اطلاعات اولیهٔ آن.
+- [passwd.help](user-management/passwd.help) — تنظیم و مدیریت رمز عبور حساب‌های کاربری.
 
 ### نشست کاربران
 - [last.help](user-session/last.help) — مشاهدهٔ تاریخچهٔ ورود و خروج کاربران و رویدادهای سیستمی.
