@@ -10,6 +10,7 @@
 Unix-help/
 ├── file-management/   # مدیریت فایل‌ها و پوشه‌ها
 ├── file-search/       # جست‌وجو و پیدا کردن فایل‌ها
+├── user-session/      # تاریخچه و نشست کاربران
 ├── README.md
 └── ...
 ```
@@ -25,6 +26,7 @@ Unix-help/
 
 - [find.help](file-search/find.help) — جست‌وجوی فایل‌ها و پوشه‌ها با معیارهای مختلف.
 - [locate.help](file-search/locate.help) — پیدا کردن سریع مسیرها با استفاده از پایگاه دادهٔ جست‌وجو.
+- [last.help](user-session/last.help) — مشاهدهٔ تاریخچهٔ ورود و خروج کاربران و رویدادهای سیستمی.
 
 ## قالب فایل‌های راهنما
 
