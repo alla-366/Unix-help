@@ -1,0 +1,264 @@
+# nmcli
+
+## کاربرد دستور
+
+دستور `nmcli` رابط خط فرمان برای مدیریت **NetworkManager** در لینوکس است. با آن می‌توان وضعیت شبکه را بررسی کرد، کارت‌های شبکه را فعال یا غیرفعال کرد، اتصال‌های ذخیره‌شده را ساخت و ویرایش کرد و تنظیمات IP، DNS، Wi-Fi و Route را مدیریت کرد.
+
+> نکته: `nmcli` فقط زمانی کار می‌کند که NetworkManager نصب و در حال اجرا باشد. در بعضی سرورها ممکن است شبکه با ابزارهایی مثل systemd-networkd یا تنظیمات مستقل مدیریت شود.
+
+## Syntax
+
+```bash
+nmcli [OPTIONS] OBJECT { COMMAND | help }
+```
+
+Objectهای پرکاربرد:
+
+- `general`: وضعیت کلی NetworkManager و نام میزبان.
+- `networking`: فعال یا غیرفعال‌کردن Networking.
+- `radio`: کنترل رادیوهای Wi-Fi و WWAN.
+- `connection` یا `con`: مدیریت پروفایل‌های اتصال ذخیره‌شده.
+- `device` یا `dev`: مشاهده و مدیریت دستگاه‌های شبکه.
+- `monitor`: دنبال‌کردن تغییرات وضعیت NetworkManager.
+
+## گزینه‌های عمومی
+
+| گزینه | کاربرد |
+|---|---|
+| `-t`, `--terse` | خروجی فشرده و مناسب اسکریپت‌نویسی |
+| `-p`, `--pretty` | خروجی خواناتر و قالب‌بندی‌شده |
+| `-f`, `--fields` | انتخاب ستون‌ها یا فیلدهای خروجی |
+| `-g`, `--get-values` | دریافت مقدار فیلدهای مشخص |
+| `-c`, `--colors` | کنترل رنگ خروجی |
+| `-a`, `--ask` | درخواست اطلاعات لازم از کاربر در صورت نیاز |
+| `-w`, `--wait` | تعیین مدت انتظار برای تکمیل عملیات؛ برحسب ثانیه |
+| `-h`, `--help` | نمایش راهنما |
+
+برای دیدن گزینه‌های معتبر هر Object از `nmcli OBJECT help` استفاده کنید.
+
+## بررسی وضعیت شبکه
+
+```bash
+# وضعیت کلی NetworkManager
+nmcli general status
+
+# وضعیت دستگاه‌های شبکه
+nmcli device status
+
+# نمایش اتصال‌های ذخیره‌شده
+nmcli connection show
+
+# نمایش اتصال فعال
+nmcli connection show --active
+
+# جزئیات یک دستگاه
+nmcli device show eth0
+
+# خلاصهٔ اطلاعات دستگاه‌ها
+nmcli -f DEVICE,TYPE,STATE,CONNECTION device status
+```
+
+نام‌هایی مثل `eth0`، `ens33` یا `enp0s3` نمونه هستند؛ نام واقعی را از خروجی `nmcli device status` پیدا کنید.
+
+## مدیریت اتصال‌ها (connection)
+
+Connection در NetworkManager یک **پروفایل ذخیره‌شده** از تنظیمات شبکه است؛ با Device فیزیکی یا مجازی یکسان نیست. یک پروفایل می‌تواند فعال یا غیرفعال باشد و معمولاً برای اتصال مجدد استفاده می‌شود.
+
+| دستور | کاربرد |
+|---|---|
+| `nmcli connection show` | فهرست پروفایل‌ها |
+| `nmcli connection show --active` | پروفایل‌های فعال |
+| `nmcli connection up ID` | فعال‌کردن پروفایل |
+| `nmcli connection down ID` | غیرفعال‌کردن پروفایل |
+| `nmcli connection delete ID` | حذف پروفایل |
+| `nmcli connection modify ID KEY VALUE` | تغییر تنظیمات پروفایل |
+| `nmcli connection reload` | بارگذاری مجدد فایل‌های پروفایل از دیسک |
+| `nmcli connection clone OLD NEW` | کپی‌کردن یک پروفایل با نام جدید |
+| `nmcli connection edit ID` | ورود به محیط ویرایش تعاملی پروفایل |
+
+به‌جای `ID` می‌توان از نام پروفایل یا UUID استفاده کرد. برای دیدن UUIDها:
+
+```bash
+nmcli -f NAME,UUID,TYPE,DEVICE connection show
+```
+
+## مدیریت Device
+
+| دستور | کاربرد |
+|---|---|
+| `nmcli device status` | وضعیت دستگاه‌ها |
+| `nmcli device show` | جزئیات همهٔ دستگاه‌ها |
+| `nmcli device show eth0` | جزئیات یک دستگاه |
+| `nmcli device connect eth0` | درخواست اتصال و انتخاب پروفایل مناسب |
+| `nmcli device disconnect eth0` | قطع اتصال دستگاه |
+| `nmcli device reapply eth0` | اعمال مجدد تنظیمات پروفایل فعال روی دستگاه |
+| `nmcli device set eth0 managed yes` | سپردن مدیریت دستگاه به NetworkManager |
+| `nmcli device set eth0 managed no` | خارج‌کردن دستگاه از مدیریت NetworkManager |
+
+`device connect` لزوماً پروفایل جدید نمی‌سازد؛ برای ساخت پروفایل از `connection add` استفاده کنید.
+
+## ساخت اتصال Ethernet
+
+ساخت پروفایل با DHCP:
+
+```bash
+sudo nmcli connection add type ethernet ifname enp0s3 con-name lan-dhcp
+sudo nmcli connection up lan-dhcp
+```
+
+ساخت پروفایل با IPv4 ثابت:
+
+```bash
+sudo nmcli connection add type ethernet ifname enp0s3 con-name lan-static \
+  ipv4.method manual \
+  ipv4.addresses 192.168.1.50/24 \
+  ipv4.gateway 192.168.1.1 \
+  ipv4.dns "1.1.1.1 8.8.8.8"
+```
+
+فعال‌کردن پروفایل:
+
+```bash
+sudo nmcli connection up lan-static
+```
+
+تغییر IP یک پروفایل موجود:
+
+```bash
+sudo nmcli connection modify lan-static ipv4.addresses 192.168.1.60/24
+sudo nmcli connection modify lan-static ipv4.gateway 192.168.1.1
+sudo nmcli connection modify lan-static ipv4.dns "1.1.1.1 8.8.8.8"
+sudo nmcli connection modify lan-static ipv4.method manual
+sudo nmcli connection up lan-static
+```
+
+بازگشت به DHCP:
+
+```bash
+sudo nmcli connection modify lan-static ipv4.method auto
+sudo nmcli connection modify lan-static -ipv4.addresses
+sudo nmcli connection modify lan-static -ipv4.gateway
+sudo nmcli connection modify lan-static -ipv4.dns
+sudo nmcli connection up lan-static
+```
+
+پیشوند `-` در مقداردهی `connection modify` برای حذف مقدار یک Property استفاده می‌شود.
+
+## مدیریت Wi-Fi
+
+```bash
+# مشاهدهٔ شبکه‌های Wi-Fi
+nmcli device wifi list
+
+# اسکن دوباره
+nmcli device wifi rescan
+
+# اتصال به شبکهٔ بی‌سیم
+sudo nmcli device wifi connect "SSID" password "PASSWORD"
+
+# اتصال با مشخص‌کردن کارت Wi-Fi
+sudo nmcli device wifi connect "SSID" password "PASSWORD" ifname wlan0
+
+# وضعیت رادیوی Wi-Fi
+nmcli radio wifi
+
+# فعال یا غیرفعال‌کردن Wi-Fi
+nmcli radio wifi on
+nmcli radio wifi off
+```
+
+نام رابطی مثل `wlan0` ممکن است در سیستم شما متفاوت باشد. برای شبکه‌های مخفی می‌توان از گزینهٔ `hidden yes` در فرمان اتصال Wi-Fi استفاده کرد.
+
+## تنظیمات IPv4 و IPv6
+
+Propertyهای پرکاربرد پروفایل:
+
+- `ipv4.method`: روش پیکربندی IPv4؛ معمولاً `auto` یا `manual`.
+- `ipv4.addresses`: آدرس IP همراه Prefix، مانند `192.168.1.20/24`.
+- `ipv4.gateway`: دروازهٔ پیش‌فرض.
+- `ipv4.dns`: سرورهای DNS.
+- `ipv4.dns-search`: دامنه‌های جست‌وجوی DNS.
+- `ipv4.routes`: مسیرهای سفارشی.
+- `ipv6.method`: روش پیکربندی IPv6؛ مانند `auto`، `manual` یا `disabled`.
+
+نمونهٔ افزودن Route:
+
+```bash
+sudo nmcli connection modify lan-static +ipv4.routes "10.20.0.0/16 192.168.1.254"
+sudo nmcli connection up lan-static
+```
+
+## General و Networking
+
+```bash
+# وضعیت کلی
+nmcli general status
+
+# نام میزبان
+nmcli general hostname
+
+# تنظیم نام میزبان
+sudo nmcli general hostname server01
+
+# وضعیت Networking
+nmcli networking
+
+# فعال یا غیرفعال‌کردن Networking در NetworkManager
+sudo nmcli networking on
+sudo nmcli networking off
+```
+
+خاموش‌کردن Networking با فرمان آخر می‌تواند اتصال SSH یا دسترسی راه دور را قطع کند.
+
+## مانیتورینگ تغییرات
+
+```bash
+# دنبال‌کردن تغییرات کلی NetworkManager
+nmcli monitor
+
+# دنبال‌کردن تغییرات یک دستگاه
+nmcli device monitor eth0
+
+# دنبال‌کردن تغییرات یک پروفایل
+nmcli connection monitor lan-static
+```
+
+برای توقف مانیتورینگ از `Ctrl+C` استفاده کنید.
+
+## مثال‌های کاربردی
+
+```bash
+# نمایش فقط نام و وضعیت دستگاه‌ها
+nmcli -t -f DEVICE,STATE device status
+
+# دریافت آدرس‌های IP دستگاه‌ها
+nmcli -f GENERAL.DEVICE,IP4.ADDRESS,IP4.GATEWAY device show
+
+# نمایش DNSهای فعال
+nmcli -f IP4.DNS,IP6.DNS device show
+
+# فعال‌کردن پروفایل پس از تغییر تنظیمات
+sudo nmcli connection up "Wired connection 1"
+
+# بررسی پروفایل‌های فعال
+nmcli -f NAME,TYPE,DEVICE connection show --active
+```
+
+## نکات مهم
+
+1. تغییر پروفایل فعال ممکن است ارتباط شبکه یا SSH را برای لحظاتی قطع کند؛ روی سرور راه دور با احتیاط و ترجیحاً با دسترسی کنسول انجام دهید.
+2. `connection down` اتصال را قطع می‌کند، اما پروفایل ذخیره‌شده را حذف نمی‌کند.
+3. `connection delete` پروفایل را حذف می‌کند؛ با قطع‌کردن اتصال اشتباه گرفته نشود.
+4. `device disconnect` دستگاه را قطع می‌کند و ممکن است تا زمان اتصال مجدد یا تغییر وضعیت، از اتصال خودکار جلوگیری کند.
+5. برای اسکریپت‌ها، خروجی `-t` و انتخاب فیلدها با `-f` از خروجی پیش‌فرض قابل‌پردازش‌تر است؛ با این حال قالب خروجی را در نسخهٔ هدف آزمایش کنید.
+6. تغییر تنظیمات با `nmcli connection modify` معمولاً در پروفایل ذخیره می‌شود؛ برای اعمال آن روی اتصال، در صورت نیاز `connection up` را اجرا کنید.
+7. نام Propertyها و قابلیت‌های جزئی ممکن است با نسخهٔ NetworkManager و توزیع لینوکس تفاوت داشته باشند. راهنمای محلی `man nmcli` و `nmcli help` مرجع نهایی سیستم شما هستند.
+
+## مشاهدهٔ راهنمای دستور
+
+```bash
+nmcli help
+man nmcli
+nmcli connection help
+nmcli device help
+```
