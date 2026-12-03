@@ -1,0 +1,142 @@
+# unshare
+
+دستور unshare در بستهٔ util-linux برای اجرای یک برنامه در Namespaceهای جداگانهٔ Linux استفاده می‌شود. Namespaceها نمایی ایزوله از بعضی منابع سیستم، مانند Process ID، شبکه، Mountها و Hostname را در اختیار فرایند قرار می‌دهند.
+
+این ابزار برای یادگیری مفاهیم پایهٔ کانتینرها و آزمایش محیط‌های ایزوله مفید است؛ اما به‌تنهایی جایگزین یک راهکار امنیتی کامل مانند container runtime با تنظیمات محدودکننده نیست.
+
+## Syntax
+
+~~~bash
+unshare [OPTIONS] [PROGRAM [ARG...]]
+~~~
+
+اگر برنامه مشخص نشود، یک Shell اجرا می‌شود.
+
+## Namespaceهای مهم
+
+| گزینه | Namespace | کاربرد |
+|---|---|---|
+| --mount, -m | Mount | جداسازی جدول Mountها |
+| --uts, -u | UTS | جداسازی Hostname و NIS Domain |
+| --ipc, -i | IPC | جداسازی منابع ارتباط بین‌فرایندی |
+| --net, -n | Network | جداسازی Interfaceها، Routeها و Socketهای شبکه |
+| --pid, -p | PID | جداسازی فضای شناسهٔ Processها |
+| --user, -U | User | جداسازی شناسه‌های کاربر و گروه |
+| --cgroup, -C | Cgroup | جداسازی نمای فرایند از سلسله‌مراتب Cgroup |
+
+## گزینه‌های پرکاربرد
+
+| گزینه | توضیح |
+|---|---|
+| --fork, -f | اجرای برنامه در یک فرایند فرزند؛ برای استفاده از PID Namespace معمولاً ضروری است |
+| --mount-proc[=DIR] | Mount کردن procfs در مسیر مشخص؛ این گزینه Mount Namespace را نیز فعال می‌کند |
+| --map-root-user | نگاشت کاربر فعلی به UID/GID صفر داخل User Namespace |
+| --mount | ایجاد Mount Namespace جدید |
+| --uts | ایجاد UTS Namespace |
+| --net | ایجاد Network Namespace |
+| --pid | ایجاد PID Namespace |
+| --user | ایجاد User Namespace |
+| --ipc | ایجاد IPC Namespace |
+| --cgroup | ایجاد Cgroup Namespace |
+| --kill-child[=SIGNAL] | ارسال سیگنال به فرزند در صورت خروج فرایند اصلی |
+| --propagation private | تنظیم Mount Propagation به حالت private در Mount Namespace |
+
+## مثال‌های کاربردی
+
+### 1. ساخت یک PID Namespace و اجرای Bash
+
+~~~bash
+sudo unshare --fork --pid --mount-proc bash
+~~~
+
+- --pid: ایجاد PID Namespace جدید.
+- --fork: اجرای Bash در فرایند فرزند تا داخل PID Namespace جدید قرار بگیرد.
+- --mount-proc: نصب procfs متناسب با PID Namespace جدید؛ این گزینه Mount Namespace را نیز ایجاد می‌کند.
+- bash: اجرای Shell در محیط جدید.
+
+داخل Shell جدید اجرا کنید:
+
+~~~bash
+echo $$
+ps -ef
+~~~
+
+فهرست Processها باید نمای محدودشدهٔ PID Namespace جدید را نشان دهد. برای خروج از محیط:
+
+~~~bash
+exit
+~~~
+
+### 2. ساخت Network Namespace
+
+~~~bash
+sudo unshare --net bash
+~~~
+
+Shell جدید Network Namespace جداگانه‌ای خواهد داشت. برای مشاهدهٔ Interfaceها:
+
+~~~bash
+ip link
+ip addr
+~~~
+
+این Namespace در وضعیت اولیه معمولاً فقط Interface مربوط به Loopback را دارد که ممکن است غیرفعال باشد؛ وضعیت را با ip link بررسی کنید.
+
+### 3. جداسازی Hostname با UTS Namespace
+
+~~~bash
+sudo unshare --uts bash
+hostname
+hostname isolated-lab
+hostname
+~~~
+
+تغییر Hostname در UTS Namespace جدید انجام می‌شود و نباید Hostname محیط اصلی را تغییر دهد.
+
+### 4. اجرای Shell در User Namespace
+
+~~~bash
+unshare --user --map-root-user bash
+id
+~~~
+
+در صورت فعال بودن User Namespaceهای بدون دسترسی ویژه در Kernel و تنظیمات توزیع، کاربر فعلی داخل Namespace به UID صفر نگاشت می‌شود؛ این به معنی Root واقعی روی Host نیست.
+
+### 5. ترکیب چند Namespace
+
+~~~bash
+sudo unshare --fork --pid --mount --uts --ipc --mount-proc bash
+~~~
+
+این مثال PID، Mount، UTS و IPC Namespace جداگانه ایجاد می‌کند و procfs را در Mount Namespace جدید قرار می‌دهد.
+
+## بررسی Namespaceهای یک Process
+
+برای دیدن Namespaceهای فرایند فعلی:
+
+~~~bash
+ls -l /proc/$$/ns/
+~~~
+
+برای بررسی Namespaceهای یک PID مشخص:
+
+~~~bash
+ls -l /proc/1/ns/
+~~~
+
+همچنین می‌توانید از دستور lsns برای فهرست‌کردن Namespaceهای سیستم استفاده کنید:
+
+~~~bash
+lsns
+lsns -t pid
+~~~
+
+## نکات مهم
+
+- ایجاد بعضی Namespaceها به دسترسی مدیریتی نیاز دارد؛ User Namespaceها ممکن است طبق تنظیمات Kernel بدون sudo قابل ایجاد باشند.
+- --pid به‌تنهایی کافی نیست تا Shell فعلی وارد PID Namespace جدید شود؛ معمولاً باید با --fork یک فرایند فرزند در آن Namespace اجرا کنید.
+- --mount-proc علاوه بر Mount کردن procfs، Mount Namespace جدید ایجاد می‌کند تا نمای /proc مستقل باشد.
+- PID Namespaceها تو‌در‌تو هستند؛ فرایندهای داخل Namespace فرزند از دید Namespace والد همچنان قابل مشاهده‌اند.
+- Network Namespace به‌خودی‌خود اتصال شبکه ایجاد نمی‌کند. برای ارتباط با شبکه‌های دیگر، تنظیمات Interface، veth، Route و در صورت نیاز Bridge لازم است.
+- قابلیت‌ها و مجوزهای لازم به نسخهٔ Kernel، نسخهٔ util-linux و تنظیمات توزیع بستگی دارند.
+- Namespace به‌تنهایی مرز امنیتی کامل نیست؛ برای محیط‌های واقعی باید محدودیت‌های Capability، Seccomp، cgroups، دسترسی فایل‌سیستم و سایر کنترل‌های امنیتی نیز در نظر گرفته شوند.
