@@ -1,0 +1,62 @@
+انواع Unit در systemd
+=====================
+
+## معرفی
+
+در systemd، یک **Unit** منبع یا هدفی است که مدیر سیستم آن را می‌شناسد و مدیریت می‌کند. هر نوع Unit پسوند مخصوصی دارد و رفتار متفاوتی ارائه می‌دهد.
+
+## انواع مهم Unit
+
+| پسوند | نوع | کاربرد |
+|---|---|---|
+| `.service` | Service | مدیریت سرویس‌ها و فرایندهای پس‌زمینه |
+| `.socket` | Socket | فعال‌سازی سرویس هنگام دریافت اتصال روی Socket |
+| `.target` | Target | گروه‌بندی Unitها و تعریف نقطهٔ همگام‌سازی؛ مشابه مفهوم Runlevel اما منعطف‌تر |
+| `.timer` | Timer | زمان‌بندی فعال‌شدن یک Unit دیگر |
+| `.mount` | Mount | مدیریت Mount Pointهای فایل‌سیستم |
+| `.automount` | Automount | Mount خودکار هنگام دسترسی به مسیر |
+| `.path` | Path | فعال‌سازی Unit در واکنش به تغییرات مسیر یا فایل |
+| `.device` | Device | نمایش دستگاه‌های شناسایی‌شده توسط Kernel و udev |
+| `.swap` | Swap | مدیریت فضای Swap |
+| `.slice` | Slice | گروه‌بندی Unitها برای مدیریت منابع با cgroups |
+| `.scope` | Scope | مدیریت گروهی از فرایندهایی که خارج از چرخهٔ معمول Service ایجاد شده‌اند |
+
+## مثال‌ها
+
+نمایش همهٔ Serviceها:
+
+```bash
+systemctl list-units --type=service --all
+```
+
+نمایش Socketها:
+
+```bash
+systemctl list-sockets
+```
+
+نمایش Timerها:
+
+```bash
+systemctl list-timers --all
+```
+
+نمایش Target پیش‌فرض سیستم:
+
+```bash
+systemctl get-default
+```
+
+نمایش وابستگی‌های یک Target:
+
+```bash
+systemctl list-dependencies multi-user.target
+```
+
+## نکات مهم
+
+- هر فایل Unit معمولاً در مسیرهایی مانند `/etc/systemd/system/`، `/run/systemd/system/` یا `/usr/lib/systemd/system/` قرار دارد؛ مسیر دقیق به توزیع وابسته است.
+- فایل‌های محلی و Overrideها معمولاً در `/etc/systemd/system/` قرار می‌گیرند.
+- برای مشاهدهٔ فایل مؤثر یک Unit از `systemctl cat UNIT` استفاده کنید.
+- `target` خودش الزاماً یک سرویس اجرایی نیست؛ معمولاً چند Unit را در یک گروه منطقی جمع می‌کند.
+- Timer معمولاً یک Service هم‌نام را فعال می‌کند؛ برای مثال `backup.timer` می‌تواند `backup.service` را اجرا کند.
