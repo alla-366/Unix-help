@@ -55,7 +55,7 @@ Unix-help/
 - [ls.help](file-management/ls.help) — نمایش فهرست فایل‌ها و پوشه‌ها با گزینه‌های مختلف.
 - [cd.help](file-management/cd.help) — تغییر پوشهٔ جاری در Shell.
 - [mkdir.help](file-management/mkdir.help) — ساخت پوشه‌های جدید و مسیرهای چندسطحی.
-- [truncate.help](file-management/truncate.help) — تغییر اندازهٔ فایل، خالی‌کردن آن یا افزایش و کاهش اندازهٔ منطقی.
+- [truncate.help](file-management/truncate.help) — تغییر اندازهٔ فایل، خالی‌کردن آن یا افزایش و کاهش اندازهٔ منطقی.\n- [cp.help](file-management/cp.help) — کپی فایل‌ها و پوشه‌ها با حفظ ویژگی‌ها و کنترل بازنویسی.\n- [mv.help](file-management/mv.help) — انتقال فایل‌ها و پوشه‌ها و تغییر نام آن‌ها.\n- [touch.help](file-management/touch.help) — ساخت فایل خالی و به‌روزرسانی Timestampها.\n- [pwd.help](file-management/pwd.help) — نمایش مسیر پوشهٔ جاری در Shell.
 - [rm.help](file-management/rm.help) — حذف فایل‌ها و پوشه‌ها با گزینه‌های کنترلی.
 - [cat.help](file-viewing/cat.help) — نمایش و ترکیب محتوای فایل‌ها.
 - [head.help](file-viewing/head.help) — نمایش ابتدای فایل یا ورودی.
@@ -115,7 +115,7 @@ Unix-help/
 - [sort.help](text-processing/sort.help) — مرتب‌سازی خط‌ها بر اساس متن، عدد یا فیلد مشخص.
 - [uniq.help](text-processing/uniq.help) — شناسایی، شمارش و حذف تکرارهای مجاور؛ معمولاً همراه sort.
 - [awk.help](text-processing/awk.help) — پردازش متن بر اساس رکورد و فیلد، فیلترکردن داده‌ها و تولید گزارش.
-- [sed.help](text-processing/sed.help) — ویرایش جریان متن، جایگزینی عبارت‌ها، حذف و چاپ خطوط.
+- [sed.help](text-processing/sed.help) — ویرایش جریان متن، جایگزینی عبارت‌ها، حذف و چاپ خطوط.\n- [xargs.help](text-processing/xargs.help) — تبدیل ورودی استاندارد به آرگومان و اجرای دستورها؛ شامل ورودی امن NUL و اجرای موازی.\n- [tee.help](text-processing/tee.help) — نمایش و ذخیرهٔ هم‌زمان خروجی استاندارد در یک یا چند فایل.\n- [cut.help](text-processing/cut.help) — استخراج بایت‌ها، نویسه‌ها یا فیلدهای مشخص از هر خط.\n- [tr.help](text-processing/tr.help) — تبدیل، حذف و فشرده‌سازی نویسه‌ها در جریان ورودی.
 
 ### مدیریت فرایندها
 - [ps.help](process-management/ps.help) — مشاهدهٔ فرایندهای سیستم، وضعیت و اطلاعات مصرف منابع آن‌ها.
@@ -150,7 +150,7 @@ Unix-help/
 - [lsusb.help](system-management/lsusb.help) — نمایش دستگاه‌های USB متصل به سیستم.
 - [lsmod.help](system-management/lsmod.help) — نمایش ماژول‌های بارگذاری‌شدهٔ Kernel.
 - [lsmem.help](system-management/lsmem.help) — نمایش بلوک‌ها و محدوده‌های حافظهٔ فیزیکی.
-- [ncdu.help](system-management/ncdu.help) — بررسی تعاملی فضای مصرفی دیسک و پیدا کردن فایل‌ها و پوشه‌های حجیم.
+- [ncdu.help](system-management/ncdu.help) — بررسی تعاملی فضای مصرفی دیسک و پیدا کردن فایل‌ها و پوشه‌های حجیم.\n- [stat.help](system-management/stat.help) — نمایش اندازه، مجوزها، مالک، Inode و Timestampهای فایل.\n- [file.help](system-management/file.help) — تشخیص نوع واقعی فایل با بررسی محتوای آن و امضاهای شناخته‌شده.
 
 ### مدیریت فضای ذخیره‌سازی
 - [lvm.help](storage-management/lvm.help) — دستورات اصلی LVM برای مدیریت PV، VG و LV، ساخت Volume و افزایش ظرفیت.
