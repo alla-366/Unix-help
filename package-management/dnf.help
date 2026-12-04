@@ -1,0 +1,37 @@
+دستور dnf
+=========
+
+**کاربرد:** مدیریت بسته‌ها در توزیع‌های مبتنی بر RPM مانند Fedora و نسخه‌های جدید RHEL و مشتقات آن.
+
+**ساختار کلی:**
+```bash
+dnf [options] COMMAND [PACKAGE...]
+```
+
+**فرمان‌ها و گزینه‌های مهم:**
+- `install PACKAGE` : نصب بسته.
+- `remove PACKAGE` : حذف بسته.
+- `upgrade` : به‌روزرسانی بسته‌های نصب‌شده.
+- `check-update` : بررسی به‌روزرسانی‌های موجود.
+- `search TERM` : جست‌وجوی بسته.
+- `info PACKAGE` : نمایش اطلاعات بسته.
+- `list installed` : فهرست بسته‌های نصب‌شده.
+- `repolist` : نمایش مخازن فعال.
+- `clean all` : پاک‌کردن cache.
+- `history` : نمایش تاریخچه‌ی عملیات.
+
+**مثال‌ها:**
+```bash
+sudo dnf install nginx
+sudo dnf remove nginx
+sudo dnf upgrade
+dnf search docker
+dnf info nginx
+dnf repolist
+dnf history
+```
+
+**نکته‌ها:**
+- برای نصب و حذف بسته‌ها معمولاً به دسترسی مدیریتی نیاز است.
+- در Fedora و RHELهای جدید، DNF ابزار اصلی مدیریت بسته است؛ در نسخه‌های قدیمی‌تر ممکن است با YUM مواجه شوید.
+- قبل از تأیید عملیات حذف، فهرست وابستگی‌هایی را که قرار است حذف شوند بررسی کنید.
