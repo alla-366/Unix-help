@@ -52,7 +52,7 @@ Unix-help/
 - [find.help](file-search/find.help) — جست‌وجوی فایل‌ها و پوشه‌ها با معیارهای مختلف.
 - [grep.help](file-search/grep.help) — جست‌وجوی عبارت‌ها و الگوها در متن فایل‌ها و خروجی دستورها.
 - [locate.help](file-search/locate.help) — پیدا کردن سریع مسیرها با استفاده از پایگاه دادهٔ جست‌وجو.
-- [ls.help](file-management/ls.help) — نمایش فهرست فایل‌ها و پوشه‌ها با گزینه‌های مختلف.
+- [ls.help](file-management/ls.help) — نمایش فهرست فایل‌ها و پوشه‌ها با گزینه‌های مختلف.\n- [tree.help](file-management/tree.help) — نمایش ساختار درختی فایل‌ها و پوشه‌ها با کنترل عمق و فیلترکردن خروجی.
 - [cd.help](file-management/cd.help) — تغییر پوشهٔ جاری در Shell.
 - [mkdir.help](file-management/mkdir.help) — ساخت پوشه‌های جدید و مسیرهای چندسطحی.
 - [truncate.help](file-management/truncate.help) — تغییر اندازهٔ فایل، خالی‌کردن آن یا افزایش و کاهش اندازهٔ منطقی.\n- [cp.help](file-management/cp.help) — کپی فایل‌ها و پوشه‌ها با حفظ ویژگی‌ها و کنترل بازنویسی.\n- [mv.help](file-management/mv.help) — انتقال فایل‌ها و پوشه‌ها و تغییر نام آن‌ها.\n- [touch.help](file-management/touch.help) — ساخت فایل خالی و به‌روزرسانی Timestampها.\n- [pwd.help](file-management/pwd.help) — نمایش مسیر پوشهٔ جاری در Shell.
