@@ -1,0 +1,27 @@
+دستور hostnamectl
+==================
+
+**کاربرد:** مشاهده و مدیریت نام میزبان (hostname) در سیستم‌های مبتنی بر systemd.
+
+**ساختار کلی:**
+```bash
+hostnamectl [OPTIONS] COMMAND
+```
+
+**فرمان‌های مهم:**
+- `status` : نمایش اطلاعات hostname و سیستم.
+- `hostname` : نمایش یا تنظیم نام میزبان.
+- `set-hostname NAME` : تنظیم نام میزبان به‌صورت پایدار.
+- `--static`، `--transient`، `--pretty` : انتخاب نوع نام میزبان هنگام تنظیم.
+
+**مثال‌ها:**
+```bash
+hostnamectl status
+hostnamectl hostname
+sudo hostnamectl set-hostname web-01
+hostnamectl --static
+```
+
+**نکته‌ها:**
+- تغییر hostname ممکن است در فایل‌ها و سرویس‌هایی مانند `/etc/hosts` نیازمند هماهنگی باشد.
+- این دستور به systemd وابسته است و در همه‌ی محیط‌های لینوکسی، به‌ویژه کانتینرهای مینیمال، در دسترس نیست.
